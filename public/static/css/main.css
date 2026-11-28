@@ -89,13 +89,15 @@ body {
 
 a {
   color: var(--link);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 a:hover {
-  border-bottom-color: var(--link-hover);
+  text-decoration-color: var(--link-hover);
   color: var(--link-hover);
 }
 
@@ -129,12 +131,12 @@ a:hover {
 .avatar-link {
   display: block;
   width: fit-content;
-  border-bottom: none;
+  text-decoration: none;
 }
 
 .avatar-link:hover,
 .avatar-link:focus {
-  border-bottom: none;
+  text-decoration: none;
 }
 
 .site-title {
@@ -146,13 +148,13 @@ a:hover {
 
 .site-title a {
   color: var(--text);
-  border-bottom: none;
+  text-decoration: none;
 }
 
 .site-title a:hover,
 .site-title a:focus {
   color: var(--text);
-  border-bottom: none;
+  text-decoration: none;
 }
 
 .site-tagline {
@@ -174,7 +176,7 @@ a:hover {
 
 .sidebar-nav a {
   color: var(--muted);
-  border-bottom: none;
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -202,7 +204,7 @@ a:hover {
 
 .sidebar-social a {
   color: var(--muted);
-  border-bottom: none;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -458,7 +460,7 @@ a:hover {
 
 .poem-title a {
   color: var(--text);
-  border-bottom: none;
+  text-decoration: none;
 }
 
 .poem-title a:hover {
