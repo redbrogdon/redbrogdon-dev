@@ -8,6 +8,14 @@
   <atom:link href="https://redbrogdon.dev/feed.xml" rel="self" type="application/rss+xml" />
 
   <item>
+    <title>Client-Side Functions for Flutter GenUI</title>
+    <link>https://www.youtube.com/watch?v=86R2NXSCDrg</link>
+    <guid>https://www.youtube.com/watch?v=86R2NXSCDrg</guid>
+    <pubDate>Thu, 05 Nov 2026 15:00:21 GMT</pubDate>
+    <description>Demonstrating how to delegate deterministic calculations to client-side functions using Flutter&apos;s GenUI package and A2UI, avoiding LLM arithmetic errors while reducing latency.</description>
+  </item>
+
+  <item>
     <title>Spec: Brog City</title>
     <link>https://redbrogdon.dev/specs/brog-city/</link>
     <guid>https://redbrogdon.dev/specs/brog-city/</guid>
