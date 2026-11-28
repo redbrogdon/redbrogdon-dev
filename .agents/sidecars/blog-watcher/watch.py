@@ -477,17 +477,21 @@ def create_pr_for_article(repo_root: Path, article: dict, blurb_data: dict, dry_
 
 def fetch_youtube_channel_videos() -> list[dict]:
     """
-    Fetch the latest videos from the Flutter YouTube channel.
-    Attempts the Atom RSS feed first, falling back to parsing ytInitialData from @flutterdev/videos.
+    Fetch recent videos from the Flutter YouTube channel.
+    Merges the Atom RSS feed (15 most recent uploads) with @flutterdev/videos
+    (30 most recent long-form videos) so Shorts bursts cannot push long-form
+    talks out of the discovery window.
     """
-    # 1. Try Atom RSS
+    merged: dict[str, dict] = {}
+
+    # 1. Fetch Atom RSS feed (provides exact ISO timestamps for the latest 15 uploads)
     try:
         raw_xml = fetch_feed(FLUTTER_YOUTUBE_RSS_URL)
         root = ET.fromstring(raw_xml)
-        entries = []
         atom_entries = root.findall(".//atom:entry", ATOM_NS)
         if not atom_entries:
             atom_entries = root.findall(".//entry")
+        atom_count = 0
         for entry in atom_entries:
             id_elem = entry.find(".//yt:videoId", ATOM_NS)
             if id_elem is None:
@@ -510,19 +514,18 @@ def fetch_youtube_channel_videos() -> list[dict]:
             pub_date = pub_elem.text.strip() if pub_elem is not None and pub_elem.text else ""
 
             if vid_id:
-                entries.append({
+                merged[vid_id] = {
                     "id": vid_id,
                     "title": html_lib.unescape(title),
                     "url": url,
                     "pub_date_str": pub_date,
-                })
-        if entries:
-            logger.info(f"Fetched {len(entries)} video(s) via YouTube Atom feed.")
-            return entries
+                }
+                atom_count += 1
+        logger.info(f"Fetched {atom_count} video(s) via YouTube Atom feed.")
     except Exception as e:
-        logger.warning(f"YouTube Atom feed fetch failed ({e}), falling back to @flutterdev/videos HTML scraper.")
+        logger.warning(f"YouTube Atom feed fetch failed ({e}), relying on @flutterdev/videos HTML scraper.")
 
-    # 2. Fallback to @flutterdev/videos
+    # 2. Always also fetch @flutterdev/videos (30 recent long-form videos, unaffected by Shorts)
     try:
         headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
         req = urllib.request.Request(FLUTTER_YOUTUBE_VIDEOS_URL, headers=headers)
@@ -532,7 +535,7 @@ def fetch_youtube_channel_videos() -> list[dict]:
         match = re.search(r"var ytInitialData\s*=\s*({.*?});</script>", html_content)
         if not match:
             logger.error("Could not find ytInitialData in @flutterdev/videos")
-            return []
+            return list(merged.values())
 
         data = json.loads(match.group(1))
 
@@ -546,22 +549,24 @@ def fetch_youtube_channel_videos() -> list[dict]:
                 for item in obj:
                     yield from find_key(item, key)
 
-        entries = []
+        scraped_count = 0
         for item in find_key(data, "lockupViewModel"):
             vid_id = item.get("contentId")
             title = item.get("metadata", {}).get("lockupMetadataViewModel", {}).get("title", {}).get("content", "")
             if vid_id and title:
-                entries.append({
-                    "id": vid_id,
-                    "title": html_lib.unescape(title),
-                    "url": f"https://www.youtube.com/watch?v={vid_id}",
-                    "pub_date_str": "",
-                })
-        logger.info(f"Fetched {len(entries)} video(s) via @flutterdev/videos scraper.")
-        return entries
+                scraped_count += 1
+                if vid_id not in merged:
+                    merged[vid_id] = {
+                        "id": vid_id,
+                        "title": html_lib.unescape(title),
+                        "url": f"https://www.youtube.com/watch?v={vid_id}",
+                        "pub_date_str": "",
+                    }
+        logger.info(f"Fetched {scraped_count} video(s) via @flutterdev/videos scraper.")
     except Exception as e:
         logger.error(f"Error scraping @flutterdev/videos: {e}")
-        return []
+
+    return list(merged.values())
 
 
 def get_existing_media_ids_and_urls(media_html_path: Path) -> set[str]:
@@ -665,38 +670,21 @@ def fetch_video_details(video_id: str) -> dict:
 
 
 def is_video_featuring_andrew(video: dict, full_html: str) -> bool:
-    """Determine if a video features Andrew Brogdon based on description, metadata, and speaker tags."""
+    """
+    Pre-filter candidate Flutter YouTube videos that likely feature Andrew Brogdon.
+    Matches explicit surname mentions or any standalone 'Andrew' mention in the title
+    or description, delegating final attribution verification to Gemini.
+    """
     title = video.get("title", "")
     desc = video.get("description", "")
     combined_text = (title + " " + desc + " " + full_html).lower()
 
-    # Direct name match
+    # Direct surname match anywhere in metadata/watch page
     if "brogdon" in combined_text:
         return True
 
-    # Check for "Andrew" in combination with DevRel / Flutter hosting markers
-    desc_lower = desc.lower()
-    title_lower = title.lower()
-    devrel_indicators = [
-        "flutter team",
-        "catches up",
-        "interview",
-        "explains",
-        "demonstrates",
-        "presents",
-        "speaker",
-        "host",
-        "devrel",
-        "developer relations",
-    ]
-
-    if "andrew from the flutter team" in desc_lower or "speaker: andrew" in desc_lower or "with andrew" in desc_lower:
-        return True
-
-    if re.search(r"\bandrew\b", desc_lower) and any(ind in desc_lower for ind in devrel_indicators):
-        return True
-
-    if re.search(r"\bandrew\b", title_lower):
+    # Broad first-name match in title or description (final check handled by Gemini)
+    if re.search(r"\bandrew\b", title.lower()) or re.search(r"\bandrew\b", desc.lower()):
         return True
 
     return False
@@ -740,7 +728,7 @@ Description / Transcript Excerpt:
 {video['description'][:2000]}
 
 Instructions:
-1. Confirm if Andrew Brogdon (also known as Andrew from the Flutter team) is a speaker, presenter, host, or interviewer in this video.
+1. Confirm if Andrew Brogdon (also known as "Andrew from the Flutter team", or simply "Andrew" when hosting, presenting, or joined by guests on the official Flutter channel) is a speaker, presenter, host, or interviewer in this video. Only set "features_andrew": false if it clearly refers to a different person named Andrew (e.g., a different surname) or Andrew is not participating.
 2. If NOT featuring Andrew, set "features_andrew": false.
 3. If YES, set "features_andrew": true and generate:
    - "title": A clean, concise title matching the monograph style (strip YouTube clickbait, guest pipes like '| Name', and channel tags).

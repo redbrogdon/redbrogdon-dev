@@ -13,7 +13,7 @@ When new content is detected:
 ## Monitored Sources
 - **Flutter Blog:** `https://blog.flutter.dev/feed.xml`
 - **Dart Blog:** `https://dart.dev/blog/feed.xml`
-- **Flutter YouTube Channel:** `https://www.youtube.com/@flutterdev/videos` (with fallback between YouTube Atom RSS and direct channel data parsing)
+- **Flutter YouTube Channel:** `https://www.youtube.com/@flutterdev/videos` (merges YouTube Atom RSS with direct `@flutterdev/videos` channel data parsing so Shorts bursts don't push long-form videos out of the 15-item RSS window)
 
 *(Medium feeds and other external sources are ignored per configuration).*
 
