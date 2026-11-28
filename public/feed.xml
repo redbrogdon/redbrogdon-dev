@@ -32,6 +32,14 @@
   </item>
 
   <item>
+    <title>Spec: Graphicizer</title>
+    <link>https://redbrogdon.dev/specs/graphicizer/</link>
+    <guid>https://redbrogdon.dev/specs/graphicizer/</guid>
+    <pubDate>Thu, 15 Oct 2026 19:30:00 GMT</pubDate>
+    <description>An end-to-end agentic motion graphics authoring, adversarial visual verification, and deterministic 30 FPS video rendering pipeline for short-form video.</description>
+  </item>
+
+  <item>
     <title>Spec: Brog City</title>
     <link>https://redbrogdon.dev/specs/brog-city/</link>
     <guid>https://redbrogdon.dev/specs/brog-city/</guid>

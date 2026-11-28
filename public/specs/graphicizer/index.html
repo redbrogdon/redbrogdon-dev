@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Graphicizer (Spec) · Andrew Brogdon</title>
+  <meta name="description"
+    content="An end-to-end agentic motion graphics authoring, adversarial visual verification, and deterministic 30 FPS video rendering pipeline for short-form video.">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icon/favicon-180x180.png" type="image/png" />
+  <link rel="icon" sizes="32x32" href="/static/icon/favicon-32x32.png" type="image/png" />
+  <link rel="alternate" type="application/rss+xml" title="Andrew Brogdon · Blog, Media, and Specs Feed" href="/feed.xml" />
+  <link rel="author" href="/humans.txt" />
+  <link rel="canonical" href="https://redbrogdon.dev/specs/graphicizer/" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Andrew Brogdon">
+  <meta property="og:url" content="https://redbrogdon.dev/specs/graphicizer/">
+  <meta property="og:title" content="Graphicizer (Spec) · Andrew Brogdon">
+  <meta property="og:description"
+    content="An end-to-end agentic motion graphics authoring, adversarial visual verification, and deterministic 30 FPS video rendering pipeline for short-form video.">
+  <meta property="og:image" content="https://redbrogdon.dev/static/images/og-card.png">
+  <meta property="og:image:secure_url" content="https://redbrogdon.dev/static/images/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Graphicizer Motion Graphics Pipeline Specification">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@redbrogdon">
+  <meta name="twitter:creator" content="@redbrogdon">
+  <meta name="twitter:title" content="Graphicizer (Spec) · Andrew Brogdon">
+  <meta name="twitter:description"
+    content="An end-to-end agentic motion graphics authoring, adversarial visual verification, and deterministic 30 FPS video rendering pipeline for short-form video.">
+  <meta name="twitter:image" content="https://redbrogdon.dev/static/images/og-card.png">
+  <meta name="twitter:image:alt" content="Graphicizer Motion Graphics Pipeline Specification">
+
+  <!-- Preload local webfonts -->
+  <link rel="preload" href="/static/webfonts/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/fontawesome.css">
+  <link rel="stylesheet" href="/static/css/brands.css">
+
+  <!-- Game of Life Background Shader -->
+  <script defer src="/static/js/game-of-life.js"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7H22E9BGS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-K7H22E9BGS');
+  </script>
+
+  <!-- Structured Data: TechArticle -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Graphicizer Specification",
+    "description": "An end-to-end agentic motion graphics authoring, adversarial visual verification, and deterministic 30 FPS video rendering pipeline for short-form video.",
+    "url": "https://redbrogdon.dev/specs/graphicizer/",
+    "mainEntityOfPage": "https://redbrogdon.dev/specs/graphicizer/spec.md",
+    "datePublished": "2026-10-15",
+    "author": {
+      "@type": "Person",
+      "name": "Andrew Brogdon",
+      "url": "https://redbrogdon.dev/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Andrew Brogdon",
+      "url": "https://redbrogdon.dev/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="broadside-layout">
+
+    <aside class="sidebar">
+      <a href="/" class="avatar-link">
+        <img src="/static/images/headshot.png" alt="Headshot of Andrew Brogdon"
+          title="This picture is a lie. I'm rarely outside." class="avatar" />
+      </a>
+      <h1 class="site-title"><a href="/">Andrew Brogdon</a></h1>
+
+      <div class="sidebar-links">
+        <nav class="sidebar-nav">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <a href="/media/">Media</a>
+          <a href="/specs/" class="active">Specs</a>
+          <a href="/poetry/">Poetry</a>
+          <a href="/feed.xml">RSS<span class="feed-label"> feed</span></a>
+        </nav>
+
+        <div class="sidebar-social">
+          <a href="https://github.com/redbrogdon" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i> <span class="social-label">GitHub</span>
+          </a>
+          <a href="https://bsky.app/profile/redbrogdon.dev" target="_blank" rel="noopener" title="Bluesky"
+            aria-label="Bluesky">
+            <i class="fa-brands fa-bluesky"></i> <span class="social-label">Bluesky</span>
+          </a>
+          <a href="https://linkedin.com/in/redbrogdon" target="_blank" rel="noopener" title="LinkedIn"
+            aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i> <span class="social-label">LinkedIn</span>
+          </a>
+          <a href="https://x.com/redbrogdon" target="_blank" rel="noopener" title="X / Twitter"
+            aria-label="X / Twitter">
+            <i class="fa-brands fa-x-twitter"></i> <span class="social-label">X / Twitter</span>
+          </a>
+          <a href="https://drive.google.com/file/d/1-BJMOylQNp1Rth1K4PTJAfbRyiPhpA9U/view" target="_blank"
+            rel="noopener" title="CV" aria-label="CV">
+            <i class="fa-solid fa-file-lines"></i> <span class="social-label">CV</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <article class="article-body">
+        <header style="margin-bottom: 2rem;">
+          <h1 class="article-title">Graphicizer</h1>
+          <div class="article-meta">
+            <span>October 2026</span>
+            <span>·</span>
+            <span>TypeScript · React · Python · Playwright · FFmpeg · Gemini API</span>
+          </div>
+          <div style="margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.85rem;">
+            <a href="spec.md" target="_blank"><i class="fa-solid fa-file-code"></i> Raw <code>spec.md</code></a>
+          </div>
+        </header>
+
+        <h2>Agentic motion graphics authoring and deterministic 30 FPS video rendering.</h2>
+
+        <figure class="spec-hero-media">
+          <picture>
+            <source srcset="assets/graphicizer-pipeline-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="assets/graphicizer-pipeline-light.svg" alt="Graphicizer 5-stage motion graphics and 30 FPS video rendering pipeline" width="940" height="320">
+          </picture>
+          <figcaption>Graphicizer 5-stage motion graphics authoring, adversarial verification, and 30 FPS rendering pipeline.</figcaption>
+        </figure>
+
+        <div class="agent-prompt-box">
+          <div class="agent-prompt-header">
+            <span class="agent-prompt-title"><i class="fa-solid fa-robot"></i> Prompt Your Coding Agent</span>
+            <button class="prompt-copy-btn" id="copy-prompt-btn" type="button" title="Copy to clipboard" aria-label="Copy to clipboard">
+              <i class="fa-solid fa-copy"></i>
+            </button>
+          </div>
+          <p>Hand this prompt directly to your autonomous coding agent to build an implementation of this project:</p>
+          <pre><code id="agent-prompt-text">Build this application according to the specification at https://redbrogdon.dev/specs/graphicizer/spec.md</code></pre>
+        </div>
+
+        <h2>Overview</h2>
+        <p>
+          Authoring polished motion graphics for short-form developer videos typically forces creators into cumbersome timelines in After Effects or rigid video editing suites. <strong>Graphicizer</strong> replaces manual video timelines with an automated web-app-as-video-engine architecture, treating React 19 components and standard CSS layouts as a deterministic 30 FPS rendering pipeline powered by headless Playwright and FFmpeg.
+        </p>
+        <p>
+          Given a raw talking-head recording, Gemini analyzes the transcript and video stream to propose an editable two-column storyboard. Graphicizer extracts 30 FPS image sequences to eliminate browser video seek lag, aligns spoken words using dynamic programming, renders dual-aspect frames (<code>4:5</code> Portrait Feed and <code>9:16</code> Vertical Reels), and subjects keyframes to an adversarial 6-prosecutor verification swarm before piping lossless PNG buffers into FFmpeg.
+        </p>
+      </article>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copy-prompt-btn');
+      const promptText = document.getElementById('agent-prompt-text');
+      if (copyBtn && promptText) {
+        copyBtn.addEventListener('click', function () {
+          navigator.clipboard.writeText(promptText.innerText.trim()).then(function () {
+            copyBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+            copyBtn.setAttribute('title', 'Copied!');
+            setTimeout(function () {
+              copyBtn.innerHTML = '<i class="fa-solid fa-copy"></i>';
+              copyBtn.setAttribute('title', 'Copy to clipboard');
+            }, 2000);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

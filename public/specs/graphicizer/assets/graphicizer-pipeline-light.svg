@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" width="100%" height="100%">
+  <defs>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#78716c" />
+    </marker>
+  </defs>
+  <rect width="940" height="320" fill="#fbf9f4" rx="6" />
+
+  <text x="32" y="42" font-family="'EB Garamond', Garamond, Georgia, serif" font-size="22" font-weight="600" fill="#1c1917">Graphicizer · End-to-End Motion Graphics Pipeline</text>
+  <text x="32" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#78716c">Talking-Head Video Ingestion &rarr; Dual-Aspect Verification &rarr; Frame-Deterministic 30 FPS Rendering</text>
+  <line x1="32" y1="78" x2="908" y2="78" stroke="#d6d0c4" stroke-width="1" />
+
+  <!-- Node 1 -->
+  <g transform="translate(32, 110)">
+    <rect width="152" height="150" rx="3" fill="#f4f1ea" stroke="#d6d0c4" stroke-width="1.2" />
+    <circle cx="18" cy="20" r="4" fill="#2d6a78" />
+    <text x="28" y="24" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" font-weight="700" fill="#2d6a78">STAGE 01</text>
+    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1c1917">Analysis & Audio</text>
+    <text x="14" y="88" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">Gemini File API</text>
+    <text x="14" y="106" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">ffprobe audio extract</text>
+  </g>
+  <line x1="186" y1="185" x2="206" y2="185" stroke="#78716c" stroke-width="1.5" marker-end="url(#arrow-light)" />
+  <!-- Node 2 -->
+  <g transform="translate(210, 110)">
+    <rect width="152" height="150" rx="3" fill="#f4f1ea" stroke="#d6d0c4" stroke-width="1.2" />
+    <circle cx="18" cy="20" r="4" fill="#2d6a78" />
+    <text x="28" y="24" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" font-weight="700" fill="#2d6a78">STAGE 02</text>
+    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1c1917">Script & Gate</text>
+    <text x="14" y="88" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">2-Column Markdown</text>
+    <text x="14" y="106" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">User approval gate</text>
+  </g>
+  <line x1="364" y1="185" x2="384" y2="185" stroke="#78716c" stroke-width="1.5" marker-end="url(#arrow-light)" />
+  <!-- Node 3 -->
+  <g transform="translate(388, 110)">
+    <rect width="152" height="150" rx="3" fill="#f4f1ea" stroke="#d6d0c4" stroke-width="1.2" />
+    <circle cx="18" cy="20" r="4" fill="#2d6a78" />
+    <text x="28" y="24" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" font-weight="700" fill="#2d6a78">STAGE 03</text>
+    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1c1917">Asset Extraction</text>
+    <text x="14" y="88" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">30 FPS clip frames</text>
+    <text x="14" y="106" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">Playwright 2x capture</text>
+  </g>
+  <line x1="542" y1="185" x2="562" y2="185" stroke="#78716c" stroke-width="1.5" marker-end="url(#arrow-light)" />
+  <!-- Node 4 -->
+  <g transform="translate(566, 110)">
+    <rect width="152" height="150" rx="3" fill="#f4f1ea" stroke="#d6d0c4" stroke-width="1.2" />
+    <circle cx="18" cy="20" r="4" fill="#b45309" />
+    <text x="28" y="24" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" font-weight="700" fill="#b45309">STAGE 04</text>
+    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1c1917">Motion Canvas</text>
+    <text x="14" y="88" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">React 19 + Vite 6</text>
+    <text x="14" y="106" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">6-Prosecutor swarm</text>
+  </g>
+  <line x1="720" y1="185" x2="740" y2="185" stroke="#78716c" stroke-width="1.5" marker-end="url(#arrow-light)" />
+  <!-- Node 5 -->
+  <g transform="translate(744, 110)">
+    <rect width="152" height="150" rx="3" fill="#f4f1ea" stroke="#d6d0c4" stroke-width="1.2" />
+    <circle cx="18" cy="20" r="4" fill="#991b1b" />
+    <text x="28" y="24" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" font-weight="700" fill="#991b1b">STAGE 05</text>
+    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1c1917">MP4 & Thumbnail</text>
+    <text x="14" y="88" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">Playwright seekToFrame</text>
+    <text x="14" y="106" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#78716c">ffmpeg 30 FPS mux</text>
+  </g>
+</svg>
