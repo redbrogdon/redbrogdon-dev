@@ -8,6 +8,14 @@
   <atom:link href="https://redbrogdon.dev/feed.xml" rel="self" type="application/rss+xml" />
 
   <item>
+    <title>What A2UI 1.0 Means for Flutter Developers</title>
+    <link>https://www.youtube.com/watch?v=w53eHYJ-n0I</link>
+    <guid>https://www.youtube.com/watch?v=w53eHYJ-n0I</guid>
+    <pubDate>Wed, 11 Nov 2026 12:05:23 GMT</pubDate>
+    <description>Joining Illia from Solid Software alongside Mauricio and Gianfranco from Somnio Software to explore the A2UI 1.0 protocol updates, covering express format, multiple component catalogs, and new extensibility features for Generative UI in Flutter.</description>
+  </item>
+
+  <item>
     <title>Spec: Brog City</title>
     <link>https://redbrogdon.dev/specs/brog-city/</link>
     <guid>https://redbrogdon.dev/specs/brog-city/</guid>
