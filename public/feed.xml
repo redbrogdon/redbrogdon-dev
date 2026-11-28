@@ -32,6 +32,14 @@
   </item>
 
   <item>
+    <title>The App That Builds Its Own UI: Generative UI with Open Source Agents</title>
+    <link>https://www.youtube.com/watch?v=IwAeL5upKFs</link>
+    <guid>https://www.youtube.com/watch?v=IwAeL5upKFs</guid>
+    <pubDate>Mon, 02 Nov 2026 00:00:32 GMT</pubDate>
+    <description>Presenting the All Things Open 2026 keynote alongside Mark Techson and Marc Dougherty, demonstrating how generative UI moves AI agent apps beyond the chat window with A2UI, the Agent2Agent (A2A) protocol, Flutter, and Go with Google&apos;s Agent Development Kit.</description>
+  </item>
+
+  <item>
     <title>Spec: Graphicizer</title>
     <link>https://redbrogdon.dev/specs/graphicizer/</link>
     <guid>https://redbrogdon.dev/specs/graphicizer/</guid>
