@@ -8,6 +8,14 @@
   <atom:link href="https://redbrogdon.dev/feed.xml" rel="self" type="application/rss+xml" />
 
   <item>
+    <title>Announcing A2UI 1.0 and a2ui_flutter</title>
+    <link>https://flutter.dev/blog/a2ui-launch</link>
+    <guid>https://flutter.dev/blog/a2ui-launch</guid>
+    <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+    <description>An overview of the 1.0 milestone for the A2UI protocol and the companion a2ui_flutter package. Examines how hardened schemas and modular component catalogs establish a faster, safer foundation for generative UI in production Flutter applications.</description>
+  </item>
+
+  <item>
     <title>Spec: Brog City</title>
     <link>https://redbrogdon.dev/specs/brog-city/</link>
     <guid>https://redbrogdon.dev/specs/brog-city/</guid>
