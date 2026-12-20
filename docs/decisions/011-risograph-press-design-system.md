@@ -14,8 +14,9 @@ We supersede ADR-001 with the **Risograph Press (Oxblood, Powder Sky & Ochre)** 
 1. **Self-Hosted Open-Source Typography (Zero CDNs)**:
    - **Display & Headings**: `Arvo` (400/700 normal & italic, SIL OFL 1.1) hosted under `public/static/webfonts/arvo-*.woff2`.
    - **Body Prose**: `Plus Jakarta Sans` (variable 400–700 normal & italic, SIL OFL 1.1) hosted under `public/static/webfonts/plus-jakarta-sans-*.woff2`.
+   - **Poetry Titles & Verse**: `EB Garamond` (variable 400–700 normal & italic, SIL OFL 1.1) retained under `public/static/webfonts/eb-garamond-*.woff2` exclusively for poem headings and verse (`.poem-page-container h1`, `.poem-title`, `.poem-content`).
    - **Code, Navigation & Metadata**: `JetBrains Mono` (variable 400–700, SIL OFL 1.1) retained under `public/static/webfonts/jetbrains-mono-normal.woff2`.
-   - Retired `eb-garamond-normal.woff2` and `eb-garamond-italic.woff2`, updating `<link rel="preload">` tags across all HTML pages and credits in `public/humans.txt`.
+   - Updated `<link rel="preload">` tags across all HTML pages (with `eb-garamond-*.woff2` preloaded on individual poem pages) and credits in `public/humans.txt`.
 2. **Oxblood, Powder Sky & Ochre Dual Palette**:
    - **Light Mode**: Warm parchment stock (`#fbf7ef`), crisp card paper (`#fffdf9`), deep oxblood ink & 2px borders (`#33121c`), crimson wine editorial links (`#9e1b3b`, accessible burnished ochre hover `#a6690c`), powder-sky highlighter & card shadows (`#8ecae6` with `#132533` ink), and golden ochre secondary shadows (`#d99316`).
    - **Dark Mode**: Deep wine obsidian (`#1a0d12`), elevated oxblood-slate cards (`#28151c`), warm ivory ink (`#f6eee8`), luminous powder-sky borders & shadows (`#7cc6e8` with `#151c24` ink), rose-coral links (`#f47292`), and warm gold hover/callout shadows (`#f0b849`).

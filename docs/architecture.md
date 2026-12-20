@@ -8,7 +8,7 @@ This document defines the architectural standards, design specifications, and co
 
 1. **Static & Self-Contained (Zero External CDNs)**
    - The site is pure static HTML/CSS/JS deployed via Firebase Hosting.
-   - All assets—including webfonts (Arvo, Plus Jakarta Sans, JetBrains Mono), icons (FontAwesome solid and brands), stylesheets, and scripts (Prism.js)—must be self-hosted locally under `public/static/`.
+   - All assets—including webfonts (Arvo, Plus Jakarta Sans, EB Garamond, JetBrains Mono), icons (FontAwesome solid and brands), stylesheets, and scripts (Prism.js)—must be self-hosted locally under `public/static/`.
    - Never link to external CDNs (e.g., cdnjs, unpkg, Google Fonts).
 
 2. **Mandatory Content Synchronization**
@@ -33,6 +33,7 @@ The visual identity blends indie risograph print craft with clean editorial legi
 ### Typography
 - **Display & Section Headings**: `Arvo` (400/700 normal & italic, fallback: `Georgia, serif`).
 - **Body Prose**: `Plus Jakarta Sans` (variable 400–700 normal & italic, fallback: `system-ui, -apple-system, sans-serif`).
+- **Poetry Titles & Verse**: `EB Garamond` (variable 400–700 normal & italic, `--font-poetry`, fallback: `Garamond, Georgia, serif`), giving poems a dedicated chapbook register on `/poetry/*.html`.
 - **Code, Navigation, Labels, & Metadata**: `JetBrains Mono` (variable 400–700, fallback: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`).
 
 ### Dual Color Palette

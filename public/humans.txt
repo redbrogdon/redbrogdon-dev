@@ -11,6 +11,7 @@
   Typography:
     Arvo by Anton Koovit (SIL OFL 1.1)
     Plus Jakarta Sans by Tokotype (SIL OFL 1.1)
+    EB Garamond by Georg Duffner & Octavio Pardo (SIL OFL 1.1)
     JetBrains Mono by JetBrains (SIL OFL 1.1)
 
 /* SITE */
