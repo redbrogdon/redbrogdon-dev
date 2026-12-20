@@ -41,7 +41,8 @@
   <meta name="twitter:image:alt" content="Graphicizer Motion Graphics Pipeline Specification">
 
   <!-- Preload local webfonts -->
-  <link rel="preload" href="/static/webfonts/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/webfonts/arvo-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/webfonts/plus-jakarta-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -50,8 +51,6 @@
   <link rel="stylesheet" href="/static/css/fontawesome.css">
   <link rel="stylesheet" href="/static/css/brands.css">
 
-  <!-- Game of Life Background Shader -->
-  <script defer src="/static/js/game-of-life.js"></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7H22E9BGS"></script>
@@ -149,8 +148,8 @@
 
         <figure class="spec-hero-media">
           <picture>
-            <source srcset="assets/graphicizer-pipeline-dark.svg" media="(prefers-color-scheme: dark)">
-            <img src="assets/graphicizer-pipeline-light.svg" alt="Graphicizer 5-stage motion graphics and 30 FPS video rendering pipeline" width="940" height="320">
+            <source srcset="/static/images/specs/graphicizer/graphicizer-pipeline-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="/static/images/specs/graphicizer/graphicizer-pipeline-light.svg" alt="Graphicizer 5-stage motion graphics and 30 FPS video rendering pipeline" width="940" height="320">
           </picture>
           <figcaption>Graphicizer 5-stage motion graphics authoring, adversarial verification, and 30 FPS rendering pipeline.</figcaption>
         </figure>
@@ -163,7 +162,7 @@
             </button>
           </div>
           <p>Hand this prompt directly to your autonomous coding agent to build an implementation of this project:</p>
-          <pre><code id="agent-prompt-text">Build this application according to the specification at https://redbrogdon.dev/specs/graphicizer/spec.md</code></pre>
+          <pre><code id="agent-prompt-text">I'd like to build a new application. Read this specification, and then make a more detailed spec based on my system and preferences, grill me with your questions, and make an implementation plan: https://redbrogdon.dev/specs/graphicizer/spec.md</code></pre>
         </div>
 
         <h2>Overview</h2>

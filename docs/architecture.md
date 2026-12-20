@@ -8,7 +8,7 @@ This document defines the architectural standards, design specifications, and co
 
 1. **Static & Self-Contained (Zero External CDNs)**
    - The site is pure static HTML/CSS/JS deployed via Firebase Hosting.
-   - All assets—including webfonts (EB Garamond, JetBrains Mono), icons (FontAwesome solid and brands), stylesheets, and scripts (Prism.js, Game of Life canvas)—must be self-hosted locally under `public/static/`.
+   - All assets—including webfonts (Arvo, Plus Jakarta Sans, JetBrains Mono), icons (FontAwesome solid and brands), stylesheets, and scripts (Prism.js)—must be self-hosted locally under `public/static/`.
    - Never link to external CDNs (e.g., cdnjs, unpkg, Google Fonts).
 
 2. **Mandatory Content Synchronization**
@@ -26,36 +26,41 @@ This document defines the architectural standards, design specifications, and co
 
 ---
 
-## 2. Design System: Monograph & Broadside
+## 2. Design System: Risograph Press (Oxblood, Powder Sky & Ochre)
 
-The visual identity follows an editorial, literary broadside aesthetic with warm palettes, classical serifs, and clean monospaced accents.
+The visual identity blends indie risograph print craft with clean editorial legibility: warm tactile paper stock, 2px solid ink borders, hard offset drop shadows, powder-sky highlighter sweeps, and bold geometric slab-serif headings paired with humanist sans prose (see [ADR-011](decisions/011-risograph-press-design-system.md)).
 
 ### Typography
-- **Headings & Body Prose**: `EB Garamond` (fallback: `Garamond, Georgia, serif`).
-- **Code, Navigation, Labels, & Metadata**: `JetBrains Mono` (fallback: `ui-monospace, SFMono-Regular, Menlo, Monaco, monospace`).
-- **Functional UI**: `Inter` (fallback: `system-ui, -apple-system, sans-serif`).
+- **Display & Section Headings**: `Arvo` (400/700 normal & italic, fallback: `Georgia, serif`).
+- **Body Prose**: `Plus Jakarta Sans` (variable 400–700 normal & italic, fallback: `system-ui, -apple-system, sans-serif`).
+- **Code, Navigation, Labels, & Metadata**: `JetBrains Mono` (variable 400–700, fallback: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`).
 
 ### Dual Color Palette
 Colors dynamically adjust via standard CSS custom properties and `@media (prefers-color-scheme: dark)`:
 
 | Token | Light Mode | Dark Mode | Description |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#fbf9f4` | `#151413` | Warm unbleached paper / Deep warm charcoal |
-| `--text` | `#1c1917` | `#ede7dc` | High-contrast body text |
-| `--muted` | `#78716c` | `#9d9588` | Secondary labels, dates, metadata |
-| `--link` | `#991b1b` | `#d99b43` | Crimson terracotta / Warm amber |
-| `--link-hover`| `#b91c1c` | `#e6af5c` | Slightly brighter interaction state |
-| `--border` | `#e7e5e4` | `#312c26` | Hairline dividers and cards |
-| `--surface` | `#f4f1ea` | `#1e1b19` | Elevated card surfaces |
-| `--code-bg` | `#ece8df` | `#26231f` | Monospaced block background |
+| `--bg` | `#fbf7ef` | `#1a0d12` | Warm parchment paper / Deep wine obsidian |
+| `--surface` | `#fffdf9` | `#28151c` | Crisp card paper / Elevated oxblood-slate card |
+| `--code-bg` | `#f2ece2` | `#331c24` | Tinted code block background |
+| `--text` | `#33121c` | `#f6eee8` | Deep oxblood ink / Warm ivory ink |
+| `--muted` | `#755861` | `#b89da5` | Secondary labels, dates, metadata |
+| `--border` | `#33121c` | `#7cc6e8` | Crisp 2px ink borders (oxblood / luminous sky) |
+| `--link` | `#9e1b3b` | `#f47292` | Crimson wine / Luminous rose-coral inline links |
+| `--link-hover` | `#a6690c` | `#f0b849` | Burnished ochre / Warm gold hover state |
+| `--hl` | `#8ecae6` | `#7cc6e8` | Powder-sky highlighter sweeps & hard card shadows |
+| `--hl-ink` | `#132533` | `#151c24` | High-contrast dark ink on `--hl` highlighter blocks |
+| `--spark` | `#d99316` | `#f0b849` | Golden ochre secondary shadow (Agent Prompt / callout boxes) |
 
-### Page Layout
-- **Broadside Grid**: `.broadside-layout` uses `max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 4.5rem;`.
-- **Sticky Sidebar (280px)**: Anchors headshot avatar, site title, navigation links, and social links. Responsive breakpoints collapse the sidebar to a stacked header on viewports below 840px.
+### Tactile Print Motifs & Page Layout
+- **Broadside Grid**: `.broadside-layout` retains `max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 4.5rem;` over a clean flat paper backdrop (the previous WebGL Game of Life shader was removed).
+- **Sticky Sidebar (280px)**: Anchors the tilted headshot avatar (`transform: rotate(-2.5deg); border: 2px solid var(--border); box-shadow: 5px 5px 0 var(--hl);`), `Arvo` site title, navigation links, and social links. Responsive breakpoints collapse the sidebar to a stacked header below `860px`.
+- **Risograph Surface Grammar**: Entry cards (`.editorial-list li`), code blocks (`pre`), blog headers, and spec media use `2px solid var(--border)` with hard offset drop shadows (`5px 5px 0 var(--hl)` or `5px 5px 0 var(--spark)` on `.agent-prompt-box`).
+- **Highlighter Accents**: Active sidebar navigation items (`.sidebar-nav a.active`) and homepage section headings (`.lead-bio h4`) render with solid `--hl` powder-sky highlighter fills and `--hl-ink` dark text.
 
 ### Navigation & Identity Links
 The sidebar navigation and social links are uniform across all pages:
-- **Navigation**: `Home` (`/`), `Blog` (`/blog/`), `Media` (`/media/`), `Specs` (`/specs/`), `Poetry` (`/poetry/`), and `RSS` (`/feed.xml`). Active links carry `.active` with the `›` indicator.
+- **Navigation**: `Home` (`/`), `Blog` (`/blog/`), `Media` (`/media/`), `Specs` (`/specs/`), `Poetry` (`/poetry/`), and `RSS` (`/feed.xml`). Inactive sidebar links and social links render in dark ink (`var(--text)` at ~80% opacity, never `--link` crimson), switching to `--link` on hover; active links display the `--hl` highlighter badge.
 - **Social Links**: GitHub, Bluesky, LinkedIn, X / Twitter.
 - **CV Link**: Must use the document icon `<i class="fa-solid fa-file-lines"></i>` with label `"CV"`, linking to the official Google Drive document. Never use generic PDF paths or Google Drive brand icons.
 
@@ -68,7 +73,7 @@ The sidebar navigation and social links are uniform across all pages:
    - The script must be included synchronously directly before `</body>` without `async` or `defer`. This ensures that code tokenization occurs synchronously before the browser\'s First Contentful Paint, eliminating any flash of unstyled code.
 2. **Integrated Token Styling**
    - Token styles are embedded in `public/static/css/main.css`, loaded in `<head>`.
-   - Token colors strictly follow the Monograph & Broadside palette (crimson/amber keywords, rust/coral functions, forest/sage strings, ochre/gold numbers and booleans, muted slate comments).
+   - Token colors strictly follow the Risograph Press (Oxblood, Powder Sky & Ochre) palette via `--tok-*` custom properties (crimson/rose keywords, ochre/gold functions, teal/sky strings, violet/lavender numbers and booleans, muted oxblood-slate comments).
 3. **Markup Convention**:
    - Wrap snippets in `<pre><code class="language-{lang}">...</code></pre>`.
    - ASCII trees and unstructured logs omit the language class to render as clean, neutral monospace text.
@@ -123,14 +128,14 @@ Specifications are standardized software blueprints designed to be consumed dire
 1. **Directory & File Hierarchy**
    - Each spec lives in `public/specs/<slug>/`.
    - **`spec.md` (Mandatory Root):** The primary machine-readable specification document.
-   - **Sub-resources & Relative Linking:** Auxiliary domain files (`domain/schema.md`, `domain/architecture.md`) and media references (`assets/mockup.png`) must be linked from `spec.md` using relative paths so an agent can traverse the full document graph starting at `spec.md`.
+   - **Sub-resources & Media:** Auxiliary domain files (`domain/schema.md`, `domain/architecture.md`) live under `public/specs/<slug>/domain/`, while spec images and diagrams live under `public/static/images/specs/<slug>/` (matching `public/static/images/blog/`). Link both from `spec.md` using relative paths so an agent can traverse the full document graph starting at `spec.md`.
 2. **Serving & CORS Rules**
    - Configured in `firebase.json` under `**/*.md`:
      - `Content-Type: text/markdown; charset=utf-8`
      - `Access-Control-Allow-Origin: *`
      - Allows direct `curl` and client-side agent fetch operations without CORS failures.
 3. **Human-Readable Presentation Page (`index.html`)**
-   - Built with the Broadside layout and EB Garamond prose.
+   - Built with the Broadside 2-column layout, Arvo headings, and Plus Jakarta Sans prose.
    - **Hero Media:** Screenshot or demo video of Andrew's reference implementation inside `<figure class="spec-hero-media">` with `<figcaption>`.
    - **Agent Prompt Box:** Styled callout (`.agent-prompt-box`) with copy-ready prompt instructions pointing an agent to `https://redbrogdon.dev/specs/<slug>/spec.md`.
    - **Executive Overview & Problem Statement:** Contextual background and design goals.

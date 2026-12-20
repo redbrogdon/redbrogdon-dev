@@ -7,7 +7,7 @@
   <rect width="940" height="320" fill="#151413" rx="6" />
 
   <text x="32" y="42" font-family="'EB Garamond', Garamond, Georgia, serif" font-size="22" font-weight="600" fill="#ede7dc">Graphicizer · End-to-End Motion Graphics Pipeline</text>
-  <text x="32" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#9d9588">Talking-Head Video Ingestion &rarr; Dual-Aspect Verification &rarr; Frame-Deterministic 30 FPS Rendering</text>
+  <text x="32" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#9d9588">Talking-Head Video Ingestion → Dual-Aspect Verification → Frame-Deterministic 30 FPS Rendering</text>
   <line x1="32" y1="78" x2="908" y2="78" stroke="#36312a" stroke-width="1" />
 
   <!-- Node 1 -->
@@ -15,7 +15,7 @@
     <rect width="152" height="150" rx="3" fill="#1e1b19" stroke="#36312a" stroke-width="1.2" />
     <circle cx="18" cy="20" r="4" fill="#5fa3b2" />
     <text x="28" y="24" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" font-weight="700" fill="#5fa3b2">STAGE 01</text>
-    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#ede7dc">Analysis & Audio</text>
+    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#ede7dc">Analysis &amp; Audio</text>
     <text x="14" y="88" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#9d9588">Gemini File API</text>
     <text x="14" y="106" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#9d9588">ffprobe audio extract</text>
   </g>
@@ -25,7 +25,7 @@
     <rect width="152" height="150" rx="3" fill="#1e1b19" stroke="#36312a" stroke-width="1.2" />
     <circle cx="18" cy="20" r="4" fill="#5fa3b2" />
     <text x="28" y="24" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" font-weight="700" fill="#5fa3b2">STAGE 02</text>
-    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#ede7dc">Script & Gate</text>
+    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#ede7dc">Script &amp; Gate</text>
     <text x="14" y="88" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#9d9588">2-Column Markdown</text>
     <text x="14" y="106" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#9d9588">User approval gate</text>
   </g>
@@ -55,7 +55,7 @@
     <rect width="152" height="150" rx="3" fill="#1e1b19" stroke="#36312a" stroke-width="1.2" />
     <circle cx="18" cy="20" r="4" fill="#e05345" />
     <text x="28" y="24" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" font-weight="700" fill="#e05345">STAGE 05</text>
-    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#ede7dc">MP4 & Thumbnail</text>
+    <text x="14" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#ede7dc">MP4 &amp; Thumbnail</text>
     <text x="14" y="88" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#9d9588">Playwright seekToFrame</text>
     <text x="14" y="106" font-family="'JetBrains Mono', Menlo, Monaco, monospace" font-size="10" fill="#9d9588">ffmpeg 30 FPS mux</text>
   </g>

@@ -1,7 +1,7 @@
 # 1. Monograph & Broadside Design System
 
 Date: 2026-09-06
-Status: Accepted
+Status: Superseded by [ADR-011](011-risograph-press-design-system.md)
 
 ## Context
 Personal websites frequently alternate between overly generic CMS themes or modern corporate flat designs that feel sterile. redbrogdon.dev houses a unique mixture of long-form technical essays, software architecture deep dives, media appearances, and published poetry. 

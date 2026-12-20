@@ -9,10 +9,11 @@
     License: CC BY 4.0 (Icons), SIL OFL 1.1 (Fonts), MIT (Code)
 
   Typography:
-    EB Garamond by Georg Duffner & Octavio Pardo (SIL OFL 1.1)
+    Arvo by Anton Koovit (SIL OFL 1.1)
+    Plus Jakarta Sans by Tokotype (SIL OFL 1.1)
     JetBrains Mono by JetBrains (SIL OFL 1.1)
 
 /* SITE */
   Standards: HTML5, CSS3
   Hosting: Firebase Hosting
-  Design: Broadside Monograph layout
+  Design: Risograph Press (Oxblood, Powder Sky & Ochre)

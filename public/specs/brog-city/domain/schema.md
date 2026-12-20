@@ -12,11 +12,11 @@ Each scene represents a tightly zoomed-in, street-level 2.5D isometric pixel-art
 
 | Enum Variant | `id` | `title` | Bundled Asset Path | `defaultWeather` | Reference Asset |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `twilightTramBistro` | `scene_04` | `Twilight Tram Stop & Corner Bistro` | `assets/scenes/scene_04_twilight_tram_bistro.png` | `clear` | [scene_04_twilight_tram_bistro.png](../assets/scene_04_twilight_tram_bistro.png) |
-| `clocktowerFlowerShop` | `scene_07` | `Brick Clocktower Florist & Tea House` | `assets/scenes/scene_07_clocktower_flower_shop.png` | `clear` | [scene_07_clocktower_flower_shop.png](../assets/scene_07_clocktower_flower_shop.png) |
-| `rainyJazzBookbinder` | `scene_08` | `Rainy Evening Jazz Cafe & Bookbinder` | `assets/scenes/scene_08_rainy_brick_arch.png` | `rain` | [scene_08_rainy_brick_arch.png](../assets/scene_08_rainy_brick_arch.png) |
-| `sunlitBoathousePergola` | `scene_09` | `Sunlit Boathouse & Rooftop Pergola` | `assets/scenes/scene_09_boathouse_rooftop_garden.png` | `clear` | [scene_09_boathouse_rooftop_garden.png](../assets/scene_09_boathouse_rooftop_garden.png) |
-| `winterCanalBakery` | `scene_10` | `Winter Canal Apothecary & Hearth Bakery` | `assets/scenes/scene_10_winter_canal_bakery.png` | `snow` | [scene_10_winter_canal_bakery.png](../assets/scene_10_winter_canal_bakery.png) |
+| `twilightTramBistro` | `scene_04` | `Twilight Tram Stop & Corner Bistro` | `assets/scenes/scene_04_twilight_tram_bistro.png` | `clear` | [scene_04_twilight_tram_bistro.png](../../../static/images/specs/brog-city/scene_04_twilight_tram_bistro.png) |
+| `clocktowerFlowerShop` | `scene_07` | `Brick Clocktower Florist & Tea House` | `assets/scenes/scene_07_clocktower_flower_shop.png` | `clear` | [scene_07_clocktower_flower_shop.png](../../../static/images/specs/brog-city/scene_07_clocktower_flower_shop.png) |
+| `rainyJazzBookbinder` | `scene_08` | `Rainy Evening Jazz Cafe & Bookbinder` | `assets/scenes/scene_08_rainy_brick_arch.png` | `rain` | [scene_08_rainy_brick_arch.png](../../../static/images/specs/brog-city/scene_08_rainy_brick_arch.png) |
+| `sunlitBoathousePergola` | `scene_09` | `Sunlit Boathouse & Rooftop Pergola` | `assets/scenes/scene_09_boathouse_rooftop_garden.png` | `clear` | [scene_09_boathouse_rooftop_garden.png](../../../static/images/specs/brog-city/scene_09_boathouse_rooftop_garden.png) |
+| `winterCanalBakery` | `scene_10` | `Winter Canal Apothecary & Hearth Bakery` | `assets/scenes/scene_10_winter_canal_bakery.png` | `snow` | [scene_10_winter_canal_bakery.png](../../../static/images/specs/brog-city/scene_10_winter_canal_bakery.png) |
 
 #### Deterministic "Scene of the Day" Selection (`CityScene.forDate`)
 When `sceneSelection` is set to `'daily_auto'` (or any string that does not match a known `CityScene.id`), the active scene is computed deterministically from the calendar date of `lastUpdateTime`:

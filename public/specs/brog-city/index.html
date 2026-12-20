@@ -23,8 +23,8 @@
   <meta property="og:title" content="Brog City (Spec) · Andrew Brogdon">
   <meta property="og:description"
     content="A living macOS desktop wallpaper engine that renders intimate, two-building isometric pixel-art city corners synchronized with real-time Dublin, Ohio weather, local clock time, and generative AI scene synthesis.">
-  <meta property="og:image" content="https://redbrogdon.dev/specs/brog-city/assets/screenshot.png">
-  <meta property="og:image:secure_url" content="https://redbrogdon.dev/specs/brog-city/assets/screenshot.png">
+  <meta property="og:image" content="https://redbrogdon.dev/static/images/specs/brog-city/scene_04_twilight_tram_bistro.png">
+  <meta property="og:image:secure_url" content="https://redbrogdon.dev/static/images/specs/brog-city/scene_04_twilight_tram_bistro.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1376">
   <meta property="og:image:height" content="768">
@@ -37,11 +37,12 @@
   <meta name="twitter:title" content="Brog City (Spec) · Andrew Brogdon">
   <meta name="twitter:description"
     content="A living macOS desktop wallpaper engine that renders intimate, two-building isometric pixel-art city corners synchronized with real-time Dublin, Ohio weather, local clock time, and generative AI scene synthesis.">
-  <meta name="twitter:image" content="https://redbrogdon.dev/specs/brog-city/assets/screenshot.png">
+  <meta name="twitter:image" content="https://redbrogdon.dev/static/images/specs/brog-city/scene_04_twilight_tram_bistro.png">
   <meta name="twitter:image:alt" content="Brog City isometric pixel-art wallpaper engine diorama">
 
   <!-- Preload local webfonts -->
-  <link rel="preload" href="/static/webfonts/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/webfonts/arvo-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/webfonts/plus-jakarta-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -50,8 +51,6 @@
   <link rel="stylesheet" href="/static/css/fontawesome.css">
   <link rel="stylesheet" href="/static/css/brands.css">
 
-  <!-- Game of Life Background Shader -->
-  <script defer src="/static/js/game-of-life.js"></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7H22E9BGS"></script>
@@ -148,7 +147,7 @@
         <h2>A living, weather-synchronized pixel-art wallpaper engine for macOS.</h2>
 
         <figure class="spec-hero-media">
-          <img src="assets/screenshot.png" alt="Brog City intimate 2.5D isometric pixel-art diorama showing the Twilight Tram Stop and Corner Bistro scene" width="1376" height="768">
+          <img src="/static/images/specs/brog-city/scene_04_twilight_tram_bistro.png" alt="Brog City intimate 2.5D isometric pixel-art diorama showing the Twilight Tram Stop and Corner Bistro scene" width="1376" height="768">
           <figcaption>
             Archetype Scene #4 (<em>Twilight Tram Stop &amp; Corner Bistro</em>) rendered on the <code>1376 &times; 768</code> logical pixel canvas (<code>2752 &times; 1536</code> retina export), where the compositor overlays working analog clock hands on the tram shelter clock face, pulsing lantern halos, and rising bistro cup steam.
           </figcaption>
@@ -162,7 +161,7 @@
             </button>
           </div>
           <p>Hand this prompt directly to your autonomous coding agent to build an implementation of this project:</p>
-          <pre><code id="agent-prompt-text">Build this application according to the specification at https://redbrogdon.dev/specs/brog-city/spec.md</code></pre>
+          <pre><code id="agent-prompt-text">I'd like to build a new application. Read this specification, and then make a more detailed spec based on my system and preferences, grill me with your questions, and make an implementation plan: https://redbrogdon.dev/specs/brog-city/spec.md</code></pre>
         </div>
 
         <h2>Overview</h2>
