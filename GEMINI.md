@@ -27,7 +27,7 @@ These rules apply to all AI assistants and coding agents working within this wor
 Whenever new content (a blog post, poem, video, talk, or podcast appearance) is created or published:
 - [ ] Add the content file (for internal posts/poems) with `<link rel="canonical" href="...">`.
 - [ ] For blog posts, include `article:published_time`, `article:modified_time`, `article:author`, and `BlogPosting` JSON-LD schema.
-- [ ] Update the relevant section index ([`public/blog/index.html`](public/blog/index.html) or [`public/media/index.html`](public/media/index.html)).
+- [ ] Update the relevant section index ([`public/blog/index.html`](public/blog/index.html), [`public/media/index.html`](public/media/index.html), or [`public/specs/index.html`](public/specs/index.html)).
 - [ ] Prepend a new `<item>` entry to the RSS feed ([`public/feed.xml`](public/feed.xml)).
 - [ ] Add or update the canonical `<url>` and `<lastmod>` in the sitemap ([`public/sitemap.xml`](public/sitemap.xml)).
 - [ ] **Chronological Rule**: Both section indexes and the RSS feed must strictly be sorted in **descending chronological order** (newest first).
@@ -41,7 +41,7 @@ Whenever new content (a blog post, poem, video, talk, or podcast appearance) is 
 ### Syntax Highlighting (Zero FOUC)
 - Use the self-hosted Prism.js bundle ([`public/static/js/prism.min.js`](public/static/js/prism.min.js)).
 - Include the script tag **synchronously** immediately before `</body>` (no `async` or `defer`) so that DOM tokenization completes prior to First Contentful Paint.
-- Token styles must live in `public/static/css/main.css` and use the Monograph & Broadside palette.
+- Token styles must live in `public/static/css/main.css` and use the Risograph Press (Oxblood, Powder Sky & Ochre) palette.
 - Tag snippets with `<pre><code class="language-{python|json|bash}">...</code></pre>`. Plain text and directory trees omit language classes.
 
 ### Blog Headers & Social Cards
@@ -54,4 +54,5 @@ Whenever new content (a blog post, poem, video, talk, or podcast appearance) is 
 - Ensure Open Graph and Twitter Card tags specify `summary_large_image` pointing to the 1200×630 PNG.
 
 ### Identity & Navigation
-- The CV link in the sidebar must use `<i class="fa-solid fa-file-lines"></i>` with title and label `"CV"`, linking to the official Google Drive document.
+- The CV link in `.sidebar-social` must use `<i class="fa-solid fa-file-lines"></i>` with title and label `"CV"`, linking to the official Google Drive document.
+- The RSS feed link lives in `.sidebar-social` using `<i class="fa-solid fa-rss"></i>` with title and label `"RSS feed"`, linking to `/feed.xml`.

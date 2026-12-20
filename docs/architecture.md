@@ -103,10 +103,10 @@ The sidebar navigation and social links are uniform across all pages:
    - General site pages point to `/static/images/og-card.png`.
    - Blog posts point to their tailored 1200×630 header card.
 3. **Diagrams & Visual Schematics**
-   - Architecture, flow, and pipeline diagrams are created as vector SVGs adhering to the **Modern Swiss Monograph** design system using `.agents/skills/generate-site-visuals/scripts/generate_diagram.py` (see ADR-004, ADR-007, and ADR-008).
-   - **Visual Anatomy:** High-contrast rectilinear grid (`rx="2"` or `rx="3"`), serif titles (`EB Garamond` 22–24px), sans-serif node headers with uppercase indicator pills and status beacons (`JetBrains Mono` 10–11px + `<circle r="4">`), and clean hairline connectors (`stroke-width: 1.2px` to `1.5px`).
+   - Architecture, flow, and pipeline diagrams are created as vector SVGs adhering to the **Risograph Press** palette using `.agents/skills/generate-site-visuals/scripts/generate_diagram.py` (see ADR-004, ADR-007, ADR-008, and ADR-011).
+   - **Visual Anatomy:** High-contrast rectilinear grid (`rx="3"`), slab-serif titles (`Arvo` 22–24px), humanist sans node headers (`Plus Jakarta Sans`) with uppercase indicator pills and status beacons (`JetBrains Mono` 10–11px + `<circle r="4">`), and crisp connectors (`stroke-width: 1.5px`).
    - **Text-Wrapping Rule:** All multi-line prose in node cards must be authored across explicit stacked `<text>` lines with coordinated `y` coordinates to prevent bounding box overflows.
-   - Dual variants must be generated: `<slug>-light.svg` (warm paper `#fbf9f4`, card `#f4f1ea`, terracotta `#991b1b`, slate teal `#2d6a78`) and `<slug>-dark.svg` (obsidian `#151413`, card `#1e1b19`, coral red `#e05345`, bright teal `#5fa3b2`, amber `#d99b43`).
+   - Dual variants must be generated: `<slug>-light.svg` (neutral white `#fafafa`, card `#ffffff`, oxblood ink `#33121c`, crimson `#9e1b3b`, powder sky `#8ecae6`, ochre `#d99316`) and `<slug>-dark.svg` (charcoal `#141416`, card `#1e1e22`, ivory `#f4f4f5`, coral-crimson `#e86a7c`, bright sky `#7cc6e8`, gold `#f0b849`).
    - Embed within `<figure>` using `<picture>` for dynamic theme switching:
      ```html
      <figure>

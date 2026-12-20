@@ -31,4 +31,4 @@ We supersede ADR-001 with the **Risograph Press (Oxblood, Powder Sky & Ochre)** 
 
 ## Consequences
 - **Positive**: Distinct, tactile indie-press identity that unifies poetry, specs, technical essays, and cut-paper site visuals; identical cross-platform font rendering via self-hosted SIL OFL webfonts (~100 KB total WOFF2); faster page loads and zero idle GPU/CPU usage after removing the WebGL background shader; high WCAG contrast across both Light and Dark modes.
-- **Negative**: Existing SVG diagrams authored under ADR-004/ADR-008 still use the earlier parchment/terracotta palette and `EB Garamond` titles unless regenerated in a future pass; local font files (`arvo-*.woff2`, `plus-jakarta-sans-*.woff2`) must be maintained in `public/static/webfonts/`.
+- **Negative**: Local font files (`arvo-*.woff2`, `plus-jakarta-sans-*.woff2`, `eb-garamond-*.woff2`) must be maintained in `public/static/webfonts/`; social preview card (`og-card.png`) remains on the earlier dark motif until intentionally refreshed.

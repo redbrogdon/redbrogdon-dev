@@ -5,7 +5,7 @@ description: Generates visual assets for redbrogdon.dev, supporting illustrative
 
 # Generate Site Visuals
 
-Generates cohesive, accessible visual assets for `redbrogdon.dev` that conform to the **Monograph & Broadside** design system.
+Generates cohesive, accessible visual assets for `redbrogdon.dev` that conform to the **Risograph Press (Oxblood, Powder Sky & Ochre)** design system.
 
 This skill encompasses two specialized workflows:
 1. **Illustrative Image Workflow:** Creates warm, handcrafted cut-paper collage illustrations featuring the site's canonical shape-based character trio (**Bumpy**, **Spring**, and **Stacks**) for blog headers, editorial articles, social preview cards, and video thumbnails.
@@ -50,7 +50,7 @@ Consult [`resources/character-guide.md`](resources/character-guide.md) for compl
 ### Step 4: Art Style Prompt Construction ("Literary Interface Curations")
 Every illustrative generation prompt must include the canonical style block:
 ```text
-Contemporary pochoir stencil and matte cut-paper collage illustration on warm unbleached paper (#fbf9f4). Visible paper cut edges, delicate physical drop shadows, stippled gouache textures, Monograph and Broadside color palette (terracotta, warm charcoal, slate teal, amber gold). Clean, welcoming editorial composition, completely wordless, zero text, zero 3D plastic gloss, zero corporate blobs.
+Contemporary pochoir stencil and matte cut-paper collage illustration on crisp neutral paper (#fafafa). Visible paper cut edges, delicate physical drop shadows, stippled gouache textures, Risograph Press color palette (deep oxblood, crimson wine, powder sky blue, golden ochre, slate teal). Clean, welcoming editorial composition, completely wordless, zero text, zero 3D plastic gloss, zero corporate blobs.
 ```
 
 ### Step 5: Conditioning on Canonical Reference Images
@@ -82,7 +82,7 @@ The skill includes 7 canonical reference images in [`resources/reference-images/
 ### Step 8: Final Asset Preparation & Inverted Contrast Embedding
 * Once the user selects their favorite variant:
   * Save the chosen asset to `public/static/images/blog/<slug>-light.png`.
-  * If dark/light inverted contrast pairing is needed, generate the dark-background variant (`<slug>-dark.png` on obsidian `#151413`).
+  * If dark/light inverted contrast pairing is needed, generate the dark-background variant (`<slug>-dark.png` on neutral charcoal `#141416`).
   * Embed in HTML `<header class="blog-header">` using an HTML `<picture>` element:
     * Light mode page displays `-dark.png`.
     * Dark mode page (`media="(prefers-color-scheme: dark)"`) displays `-light.png`.
@@ -94,41 +94,41 @@ The skill includes 7 canonical reference images in [`resources/reference-images/
 
 ---
 
-## Workflow 2: Vector Diagrams (Modern Swiss Monograph)
+## Workflow 2: Vector Diagrams (Risograph Press Technical Schematics)
 
-Conforming to **ADR-008**, all technical schematics, DAG pipelines, network topologies, taxonomies, data flows, and comparative matrices use the **Modern Swiss Monograph** design system.
+Conforming to **ADR-008** and **ADR-011**, all technical schematics, DAG pipelines, network topologies, taxonomies, data flows, and comparative matrices use the **Risograph Press (Oxblood, Powder Sky & Ochre)** palette.
 
 ### Visual Anatomy & Design Principles
-1. **Geometry & Borders:** Crisp rectilinear geometry with subtle corner radii (`rx="2"` or `rx="3"`). Hairline border strokes (`stroke-width="1"` or `1.2"`). Zero heavy drop shadows.
+1. **Geometry & Borders:** Crisp rectilinear geometry (`rx="3"`), structured ink borders (`stroke-width="1.5"`), and clean visual hierarchy.
 2. **Typographic Hierarchy:**
-   * **Diagram Title:** `EB Garamond`, font-size 22–24px, font-weight 600, primary text color.
-   * **Subtitle:** System sans-serif, font-size 13–14px, muted text color.
-   * **Top Divider:** 1px horizontal hairline rule across the diagram header (`stroke="{t['border']}"`).
-   * **Node Header:** System sans-serif, font-size 13–14px, font-weight 700, primary text.
+   * **Diagram Title:** `Arvo`, font-size 22–24px, font-weight 700, primary text color.
+   * **Subtitle:** `Plus Jakarta Sans` / system sans-serif, font-size 13–14px, muted text color.
+   * **Top Divider:** 1.5px horizontal rule across the diagram header (`stroke="{t['border']}"`).
+   * **Node Header:** `Plus Jakarta Sans` / system sans-serif, font-size 13–14px, font-weight 700, primary text.
    * **Stage / Status Badges:** `JetBrains Mono`, font-size 10–11px, font-weight 700, uppercase with letter-spacing.
    * **Code / Attribute Lists:** `JetBrains Mono`, font-size 10.5–11px, muted text or accent highlight.
 3. **Status Indicators & Beacons:**
    * Node cards feature a distinct circular beacon (`<circle cx="..." cy="..." r="4" fill="..." />`) placed alongside an uppercase category badge (e.g. `STAGE 01`, `GLOBAL EDGE CDN`, `PRIMARY (FAST)`).
 4. **Connectors & Flow:**
-   * Clean hairline paths (`stroke-width: 1.2px` to `1.5px`) with standard triangular directional markers (`arrow-{theme}`, `arrow-red-{theme}`, `arrow-teal-{theme}`).
+   * Clean hairline paths (`stroke-width: 1.5px`) with standard triangular directional markers (`arrow-{theme}`, `arrow-red-{theme}`, `arrow-teal-{theme}`).
 5. **Metric / Status Footers:**
    * Where applicable, conclude diagrams with a full-width bottom status bar displaying operational metrics, cache statistics, or execution summaries in `JetBrains Mono` 11px.
 6. **Multi-Line Text Rule (Mandatory):**
    * SVG `<text>` elements do not auto-wrap. Multi-line descriptions must always be authored across stacked `<text>` lines with coordinated vertical increments (`y="55"`, `y="75"`, `y="95"`) to prevent card boundary overflows.
 
-### Semantic Color Tokens (ADR-008 Dual-Theme)
-| Token | Light Theme (`#fbf9f4`) | Dark Theme (`#151413`) | Semantic Usage |
+### Semantic Color Tokens (ADR-011 Dual-Theme)
+| Token | Light Theme (`#fafafa`) | Dark Theme (`#141416`) | Semantic Usage |
 |---|---|---|---|
-| `bg` | `#fbf9f4` | `#151413` | Canvas background |
-| `surface` | `#f4f1ea` | `#1e1b19` | Standard structural node card fill |
-| `surface_alt` | `#f7f5ef` | `#2a2621` | Secondary nested container fill |
-| `border` | `#d6d0c4` | `#36312a` | Container border and divider hairline |
-| `border_subtle`| `#e8e4da` | `#2b2722` | Internal card dividers and grid lines |
-| `text_primary` | `#1c1917` | `#ede7dc` | Titles, node headers, key metrics |
-| `text_muted` | `#78716c` | `#9d9588` | Subtitles, descriptions, secondary metadata |
-| `accent_red` | `#991b1b` (bg: `#fbf4f2`) | `#e05345` (bg: `#2a1b18`) | Active stage, critical path, deploy |
-| `accent_teal` | `#2d6a78` (bg: `#f0f6f7`) | `#5fa3b2` (bg: `#182427`) | Fast edge, caching, completed stage |
-| `accent_gold` | `#b45309` (bg: `#fdf7ec`) | `#d99b43` (bg: `#292116`) | Secondary flow, warning, pending stage |
+| `bg` | `#fafafa` | `#141416` | Canvas background |
+| `surface` | `#ffffff` | `#1e1e22` | Standard structural node card fill |
+| `surface_alt` | `#f4f4f5` | `#27272c` | Secondary nested container fill |
+| `border` | `#33121c` | `#7cc6e8` | Container border and divider rule |
+| `border_subtle`| `#d4d4d8` | `#32323a` | Internal card dividers and grid lines |
+| `text_primary` | `#33121c` | `#f4f4f5` | Titles, node headers, key metrics |
+| `text_muted` | `#605c60` | `#a1a1aa` | Subtitles, descriptions, secondary metadata |
+| `accent_red` | `#9e1b3b` (bg: `#fdf2f5`) | `#e86a7c` (bg: `#2b171c`) | Active stage, critical path, deploy |
+| `accent_teal` | `#1d6f8a` (bg: `#edf7fb`) | `#7cc6e8` (bg: `#17252e`) | Fast edge, caching, completed stage |
+| `accent_gold` | `#a6690c` (bg: `#fef9ec`) | `#f0b849` (bg: `#2a2315`) | Secondary flow, warning, pending stage |
 
 ### SVG Generation Tooling
 Execute the dual-theme SVG compiler:

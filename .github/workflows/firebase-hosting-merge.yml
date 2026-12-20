@@ -12,8 +12,6 @@ jobs:
     steps:
       - name: Clone repo
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
       - name: Deploy to FB Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:

@@ -3,7 +3,7 @@
 generate_diagram.py
 
 Generates accessible, dual-theme vector diagrams in the canonical
-Modern Swiss Monograph design system (ADR-008) for redbrogdon.dev.
+Risograph Press (Oxblood, Powder Sky & Ochre) design system (ADR-008 / ADR-011) for redbrogdon.dev.
 """
 
 import argparse
@@ -12,66 +12,66 @@ import sys
 from pathlib import Path
 
 # ==============================================================================
-# MODERN SWISS MONOGRAPH COLOR TOKENS (ADR-008)
+# RISOGRAPH PRESS COLOR TOKENS (ADR-011)
 # ==============================================================================
 
 THEMES = {
     "light": {
         "name": "light",
-        "bg": "#fbf9f4",
-        "surface": "#f4f1ea",
+        "bg": "#fafafa",
+        "surface": "#ffffff",
         "surface_card": "#ffffff",
-        "surface_alt": "#f7f5ef",
-        "border": "#d6d0c4",
-        "border_subtle": "#e8e4da",
-        "text_primary": "#1c1917",
-        "text_muted": "#78716c",
-        "text_inv": "#fbf9f4",
-        "accent_red": "#991b1b",
-        "accent_red_bg": "#fbf4f2",
-        "accent_gold": "#b45309",
-        "accent_gold_bright": "#d99b43",
-        "accent_gold_bg": "#fdf7ec",
-        "accent_teal": "#2d6a78",
-        "accent_teal_bg": "#f0f6f7",
-        "pill_bg": "#e8e3d8",
-        "pill_text": "#44403c",
-        "code_bg": "#ece8df",
-        "arrow": "#78716c",
-        "grid_dot": "#e2ded4",
-        "grid_line": "#efece4",
+        "surface_alt": "#f4f4f5",
+        "border": "#33121c",
+        "border_subtle": "#d4d4d8",
+        "text_primary": "#33121c",
+        "text_muted": "#605c60",
+        "text_inv": "#fafafa",
+        "accent_red": "#9e1b3b",
+        "accent_red_bg": "#fdf2f5",
+        "accent_gold": "#a6690c",
+        "accent_gold_bright": "#d99316",
+        "accent_gold_bg": "#fef9ec",
+        "accent_teal": "#1d6f8a",
+        "accent_teal_bg": "#edf7fb",
+        "pill_bg": "#8ecae6",
+        "pill_text": "#132533",
+        "code_bg": "#f4f4f5",
+        "arrow": "#605c60",
+        "grid_dot": "#d4d4d8",
+        "grid_line": "#e4e4e7",
     },
     "dark": {
         "name": "dark",
-        "bg": "#151413",
-        "surface": "#1e1b19",
-        "surface_card": "#24201c",
-        "surface_alt": "#2a2621",
-        "border": "#36312a",
-        "border_subtle": "#2b2722",
-        "text_primary": "#ede7dc",
-        "text_muted": "#9d9588",
-        "text_inv": "#151413",
-        "accent_red": "#e05345",
-        "accent_red_bg": "#2a1b18",
-        "accent_gold": "#d99b43",
-        "accent_gold_bright": "#f3b965",
-        "accent_gold_bg": "#292116",
-        "accent_teal": "#5fa3b2",
-        "accent_teal_bg": "#182427",
-        "pill_bg": "#2a2520",
-        "pill_text": "#b8b0a2",
-        "code_bg": "#26231f",
-        "arrow": "#9d9588",
-        "grid_dot": "#27231e",
-        "grid_line": "#1f1c19",
+        "bg": "#141416",
+        "surface": "#1e1e22",
+        "surface_card": "#24242a",
+        "surface_alt": "#27272c",
+        "border": "#7cc6e8",
+        "border_subtle": "#32323a",
+        "text_primary": "#f4f4f5",
+        "text_muted": "#a1a1aa",
+        "text_inv": "#141416",
+        "accent_red": "#e86a7c",
+        "accent_red_bg": "#2b171c",
+        "accent_gold": "#f0b849",
+        "accent_gold_bright": "#f7cc6f",
+        "accent_gold_bg": "#2a2315",
+        "accent_teal": "#7cc6e8",
+        "accent_teal_bg": "#17252e",
+        "pill_bg": "#7cc6e8",
+        "pill_text": "#151c24",
+        "code_bg": "#27272c",
+        "arrow": "#a1a1aa",
+        "grid_dot": "#2c2c34",
+        "grid_line": "#222228",
     }
 }
 
 FONTS = {
-    "serif": "'EB Garamond', Garamond, Georgia, serif",
+    "serif": "'Arvo', Georgia, serif",
     "mono": "'JetBrains Mono', Menlo, Monaco, 'Courier New', monospace",
-    "sans": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    "sans": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 }
 
 def common_defs(t):
@@ -182,7 +182,7 @@ def build_topology(t, title="Infrastructure &amp; Edge Topology", subtitle="Glob
     <rect width="170" height="180" rx="2" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1" />
     <text x="16" y="24" font-family="{FONTS['mono']}" font-size="11" font-weight="700" fill="{t['text_muted']}">CLIENT LAYER</text>
     <text x="16" y="55" font-family="{FONTS['sans']}" font-size="13" font-weight="600" fill="{t['text_primary']}">Desktop Web</text>
-    <text x="16" y="75" font-family="{FONTS['mono']}" font-size="11" fill="{t['text_muted']}">EB Garamond / Mono</text>
+    <text x="16" y="75" font-family="{FONTS['mono']}" font-size="11" fill="{t['text_muted']}">Arvo / Plus Jakarta / Mono</text>
     <line x1="16" y1="95" x2="154" y2="95" stroke="{t['border']}" stroke-width="0.8" />
     <text x="16" y="125" font-family="{FONTS['sans']}" font-size="13" font-weight="600" fill="{t['text_primary']}">Mobile Safari / Chrome</text>
     <text x="16" y="145" font-family="{FONTS['mono']}" font-size="11" fill="{t['text_muted']}">prefers-color-scheme</text>
@@ -253,7 +253,7 @@ def build_sidecar(t, title="Deterministic &amp; Agentic Sidecar Architecture", s
     <text x="32" y="26" font-family="{FONTS['mono']}" font-size="11" font-weight="700" fill="{t['accent_red']}">AGENTIC SYNTHESIS · GEMINI 3.8 FLASH</text>
     
     <text x="20" y="55" font-family="{FONTS['sans']}" font-size="13" font-weight="700" fill="{t['text_primary']}">2. Synthesize &amp; Commit</text>
-    <text x="20" y="75" font-family="{FONTS['sans']}" font-size="11.5" fill="{t['text_primary']}">Generates 1–2 sentence editorial summary in the Monograph voice, mints RS256 JWT, and creates PR.</text>
+    <text x="20" y="75" font-family="{FONTS['sans']}" font-size="11.5" fill="{t['text_primary']}">Generates 1–2 sentence editorial summary in the site voice, mints RS256 JWT, and creates PR.</text>
     <text x="20" y="96" font-family="{FONTS['mono']}" font-size="10.5" fill="{t['accent_red']}">public/media/index.html · public/feed.xml · public/sitemap.xml</text>
   </g>
 </svg>"""

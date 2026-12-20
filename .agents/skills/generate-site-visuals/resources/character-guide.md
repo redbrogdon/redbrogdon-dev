@@ -44,7 +44,7 @@ This guide defines the canonical visual anatomy, palette, and narrative personal
 
 All illustrative assets must strictly conform to this editorial craft style:
 * **Medium:** Contemporary pochoir stencil and matte cut-paper collage.
-* **Background:** Warm unbleached parchment / paper (`#fbf9f4`).
+* **Background:** Neutral bright paper (`#fafafa`).
 * **Tactile Depth:** Visible cut-paper edges with soft, warm physical drop shadows giving tangible multi-layer relief.
 * **Surface Quality:** Stippled gouache texture and delicate spray-grain gradients across paper cutouts.
 * **Zero Typography / Wordless:** No rendered text, numbers, or pseudo-code labels within the illustration canvas. Visual storytelling must be entirely graphical.
@@ -62,7 +62,7 @@ All illustrative assets must strictly conform to this editorial craft style:
 When calling the image generation tool, combine the scene description with this standardized prompt block:
 
 ```text
-Contemporary pochoir stencil and matte cut-paper collage illustration on warm unbleached paper (#fbf9f4). Visible paper cut edges, delicate drop shadows, stippled gouache textures, Monograph and Broadside color palette (terracotta, warm charcoal, slate teal, amber gold). Clean, welcoming editorial composition, completely wordless, zero text.
+Contemporary pochoir stencil and matte cut-paper collage illustration on crisp neutral paper (#fafafa). Visible paper cut edges, delicate drop shadows, stippled gouache textures, Risograph Press color palette (deep oxblood, crimson wine, powder sky blue, golden ochre, slate teal). Clean, welcoming editorial composition, completely wordless, zero text.
 
 Characters featured:
 - Bumpy: large pear-shaped blue-green gumdrop character with small rounded bumps, no band-aids, wearing round wire spectacles perched on his nose, cut-paper legs and bare feet, looking thoughtful and observant.

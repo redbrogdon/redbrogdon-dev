@@ -233,14 +233,6 @@ a:hover {
   text-decoration: none;
 }
 
-.site-tagline {
-  color: var(--muted);
-  font-style: italic;
-  margin-top: 0.35rem;
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
 .sidebar-nav {
   margin: 2rem 0;
   display: flex;
@@ -366,44 +358,6 @@ a:hover {
   font-weight: 700;
 }
 
-/* Sections */
-.section {
-  margin-top: 3.5rem;
-  padding-top: 2rem;
-  border-top: 2px solid var(--border);
-}
-
-.section-header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.section-title {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.015em;
-}
-
-.section-action {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-}
-
-.group-title {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-  margin: 1.85rem 0 1rem;
-}
-
 /* Editorial Lists (Risograph Cards) */
 .editorial-list {
   list-style: none;
@@ -467,138 +421,9 @@ a:hover {
   line-height: 1.7;
 }
 
-.entry-links {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  margin-top: 0.5rem;
-}
-
-.entry-links .dot {
-  margin: 0 0.35rem;
-  color: var(--muted);
-}
-
-/* Now Box */
-.now-box {
-  background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 6px;
-  box-shadow: 5px 5px 0 var(--spark);
-  padding: 1.35rem 1.6rem;
-  margin-bottom: 2rem;
-}
-
-.now-box p {
-  margin-bottom: 0.6rem;
-  font-size: 1.02rem;
-}
-
-.now-box p:last-child {
-  margin-bottom: 0;
-}
-
-.meta-note {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-top: 0.6rem;
-}
-
-/* Personal Quirks & Stories */
-.stories-list {
-  list-style: none;
-}
-
-.stories-list li {
-  margin-bottom: 1.25rem;
-  position: relative;
-  padding-left: 1.4rem;
-}
-
-.stories-list li::before {
-  content: '→';
-  position: absolute;
-  left: 0;
-  color: var(--link);
-  font-weight: 700;
-}
-
-.sheldon-card {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 6px;
-  box-shadow: 5px 5px 0 var(--hl);
-  padding: 1.25rem;
-  margin-top: 1rem;
-}
-
-.sheldon-thumb {
-  width: 76px;
-  height: 76px;
-  border-radius: 6px;
-  border: 2px solid var(--border);
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.sheldon-caption {
-  font-size: 0.98rem;
-}
-
-.connecting-box {
-  background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 6px;
-  box-shadow: 5px 5px 0 var(--spark);
-  padding: 1.4rem 1.6rem;
-  margin-top: 2rem;
-}
-
-.connecting-box h4 {
-  font-size: 1.15rem;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
-}
-
-.connecting-box p {
-  font-size: 1rem;
-  line-height: 1.7;
-}
-
 /* Poetry Styling */
-.poem-card {
-  margin-bottom: 2.75rem;
-}
-
-.poem-page-container h1,
-.poem-title {
+.poem-page-container h1 {
   font-family: var(--font-poetry);
-}
-
-.poem-title {
-  font-size: 1.55rem;
-  font-weight: 600;
-  font-style: italic;
-  margin-bottom: 0.25rem;
-}
-
-.poem-title a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-.poem-title a:hover {
-  color: var(--link);
-}
-
-.poem-published {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
 }
 
 .poem-content {
@@ -616,15 +441,6 @@ a:hover {
 
 .poem-stanza-indent {
   margin: 0.85rem 0 0.85rem 3.5rem;
-}
-
-.poem-epigraph {
-  margin-top: 1.5rem;
-  font-size: 0.95rem;
-  color: var(--muted);
-  text-align: right;
-  font-style: italic;
-  white-space: normal;
 }
 
 .poem-attribution {
@@ -775,18 +591,6 @@ pre code,
   padding: 0;
   border-radius: 0;
   font-size: inherit;
-}
-
-.canonical-box {
-  background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 6px;
-  box-shadow: 4px 4px 0 var(--hl);
-  padding: 1rem 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--muted);
-  margin-bottom: 2.5rem;
 }
 
 /* Specification Documents & Agent Prompts */
