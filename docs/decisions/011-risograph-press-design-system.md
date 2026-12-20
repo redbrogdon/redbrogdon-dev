@@ -25,7 +25,7 @@ We supersede ADR-001 with the **Risograph Press (Oxblood, Powder Sky & Ochre)** 
    - Preserves the proven 2-column sticky sidebar layout (`.broadside-layout`, `280px 1fr`, `max-width: 1060px`) and mandatory `scrollbar-gutter: stable;` anti-jitter rule.
    - Adds `2px solid var(--border)` frames with hard offset drop shadows (`5px 5px 0 var(--hl)` on entry cards, media, and the tilted `-2.5deg` avatar; `5px 5px 0 var(--spark)` on `.agent-prompt-box` and callouts).
    - Uses solid `--hl` powder-sky highlighter fills with `--hl-ink` text for `.sidebar-nav a.active` and `.lead-bio h4`.
-   - Sidebar navigation and social links intentionally render in dark ink (`var(--text)` at ~80% opacity) rather than `--link` crimson, keeping the navigation column calm and legible.
+   - Sidebar navigation and social links intentionally render in dark ink (`var(--text)` at ~80% opacity) rather than `--link` crimson, keeping the navigation column calm and legible. On viewports `<= 860px`, `.sidebar-links` stacks into two accessible rows (`>= 44×44px` touch targets): the 5 page links on top and the 6 icon-backed social/CV/RSS links as `44×44px` Risograph-bordered icon tiles below.
 4. **Removal of Conway's Game of Life Background**:
    - Deleted `public/static/js/game-of-life.js`, removed `#game-of-life-canvas` styles, and stripped all `<script defer src="/static/js/game-of-life.js">` tags from every HTML page to leave a crisp, distraction-free paper backdrop and zero background WebGL GPU usage.
 

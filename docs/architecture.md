@@ -61,9 +61,10 @@ Colors dynamically adjust via standard CSS custom properties and `@media (prefer
 
 ### Navigation & Identity Links
 The sidebar navigation and social links are uniform across all pages:
-- **Navigation**: `Home` (`/`), `Blog` (`/blog/`), `Media` (`/media/`), `Specs` (`/specs/`), `Poetry` (`/poetry/`), and `RSS` (`/feed.xml`). Inactive sidebar links and social links render in dark ink (`var(--text)` at ~80% opacity, never `--link` crimson), switching to `--link` on hover; active links display the `--hl` highlighter badge.
-- **Social Links**: GitHub, Bluesky, LinkedIn, X / Twitter.
+- **Navigation**: `Home` (`/`), `Blog` (`/blog/`), `Media` (`/media/`), `Specs` (`/specs/`), and `Poetry` (`/poetry/`). Inactive sidebar links and social links render in dark ink (`var(--text)` at ~80% opacity, never `--link` crimson), switching to `--link` on hover; active links display the `--hl` highlighter badge.
+- **Social & Syndication Links**: GitHub, Bluesky, LinkedIn, X / Twitter, CV, and RSS feed (`<i class="fa-solid fa-rss"></i>`, `/feed.xml`).
 - **CV Link**: Must use the document icon `<i class="fa-solid fa-file-lines"></i>` with label `"CV"`, linking to the official Google Drive document. Never use generic PDF paths or Google Drive brand icons.
+- **Mobile Tap Targets (`<= 860px`)**: `.sidebar-links` stacks into two rows separated by a dashed hairline—the 5 page links above (`min-width: 44px; min-height: 44px`) and the 6 social/CV/RSS links below as `44×44px` Risograph-bordered icon tiles (`border: 1.5px solid var(--border); box-shadow: 3px 3px 0 var(--hl);`).
 
 ---
 

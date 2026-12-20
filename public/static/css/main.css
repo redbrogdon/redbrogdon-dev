@@ -928,61 +928,91 @@ pre code,
 
   .sidebar-links {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem 0.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     margin-top: 1.25rem;
-    padding: 0.75rem 0;
+    padding: 0;
     border-top: 2px solid var(--border);
     border-bottom: 2px solid var(--border);
   }
 
   .sidebar-nav {
     margin: 0;
+    padding: 0.25rem 0;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.25rem;
+    font-size: 0.88rem;
+  }
+
+  .sidebar-nav a {
+    position: relative;
+    z-index: 0;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.55rem;
+    gap: 0.25rem;
+    justify-content: center;
+    border-radius: 4px;
+  }
+
+  .sidebar-nav a.active {
+    margin-left: 0;
+    padding: 0 0.65rem;
+    background: transparent;
+    color: var(--hl-ink);
+  }
+
+  .sidebar-nav a.active::after {
+    content: '';
+    position: absolute;
+    inset: 7px 2px;
+    background: var(--hl);
+    border-radius: 3px;
+    z-index: -1;
+  }
+
+  .sidebar-social {
+    margin: 0;
+    padding: 0.65rem 0 0.8rem;
+    border-top: 1px dashed color-mix(in srgb, var(--border) 35%, transparent);
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.78rem;
-    flex-shrink: 0;
-  }
-
-  .sidebar-nav a {
-    gap: 0.25rem;
-  }
-
-  .sidebar-nav a.active {
-    margin-left: 0;
-    padding: 0.15rem 0.45rem;
-  }
-
-  .sidebar-social {
-    margin: 0;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.55rem;
-    flex-shrink: 0;
   }
 
   .sidebar-social a {
+    width: 44px;
+    height: 44px;
     font-size: 0;
     line-height: 1;
+    opacity: 1;
+    color: var(--text);
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    box-shadow: 3px 3px 0 var(--hl);
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
 
-  .sidebar-social i {
-    width: auto;
-    font-size: 0.95rem;
+  .sidebar-social a:hover,
+  .sidebar-social a:active {
+    color: var(--link);
   }
 
-  .social-label,
-  .feed-label {
+  .sidebar-social i {
+    width: auto;
+    font-size: 1.18rem;
+  }
+
+  .social-label {
     display: none;
   }
 
