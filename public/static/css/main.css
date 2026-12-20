@@ -74,11 +74,11 @@
 /* Risograph Press Design System — Oxblood, Powder Sky & Ochre */
 :root {
   color-scheme: light dark;
-  --bg: #fbf7ef;
-  --surface: #fffdf9;
-  --code-bg: #f2ece2;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --code-bg: #f4f4f5;
   --text: #33121c;
-  --muted: #755861;
+  --muted: #605c60;
   --link: #9e1b3b;
   --link-hover: #a6690c;
   --hl: #8ecae6;
@@ -94,8 +94,8 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Syntax Highlighting Tokens (Light) */
-  --tok-com: #755861;
-  --tok-punc: #5e454d;
+  --tok-com: #64636a;
+  --tok-punc: #52525b;
   --tok-num: #6d28d9;
   --tok-str: #17657d;
   --tok-kw: #9e1b3b;
@@ -105,25 +105,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1a0d12;
-    --surface: #28151c;
-    --code-bg: #331c24;
-    --text: #f6eee8;
-    --muted: #b89da5;
-    --link: #f47292;
+    --bg: #141416;
+    --surface: #1e1e22;
+    --code-bg: #27272c;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --link: #e86a7c;
     --link-hover: #f0b849;
     --hl: #7cc6e8;
     --hl-ink: #151c24;
     --spark: #f0b849;
     --border: #7cc6e8;
-    --accent: #f47292;
+    --accent: #e86a7c;
 
     /* Syntax Highlighting Tokens (Dark) */
-    --tok-com: #a68c94;
-    --tok-punc: #c4acb3;
+    --tok-com: #9a9aa4;
+    --tok-punc: #c4c4cc;
     --tok-num: #c4b5fd;
     --tok-str: #7cc6e8;
-    --tok-kw: #f47292;
+    --tok-kw: #e86a7c;
     --tok-fn: #f0b849;
     --tok-var: #f9a8d4;
   }

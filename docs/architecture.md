@@ -41,13 +41,13 @@ Colors dynamically adjust via standard CSS custom properties and `@media (prefer
 
 | Token | Light Mode | Dark Mode | Description |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#fbf7ef` | `#1a0d12` | Warm parchment paper / Deep wine obsidian |
-| `--surface` | `#fffdf9` | `#28151c` | Crisp card paper / Elevated oxblood-slate card |
-| `--code-bg` | `#f2ece2` | `#331c24` | Tinted code block background |
-| `--text` | `#33121c` | `#f6eee8` | Deep oxblood ink / Warm ivory ink |
-| `--muted` | `#755861` | `#b89da5` | Secondary labels, dates, metadata |
+| `--bg` | `#fafafa` | `#141416` | Neutral bright white paper / Deep neutral charcoal |
+| `--surface` | `#ffffff` | `#1e1e22` | Pure white card / Elevated neutral charcoal card |
+| `--code-bg` | `#f4f4f5` | `#27272c` | Neutral light / dark code block background |
+| `--text` | `#33121c` | `#f4f4f5` | Deep oxblood ink / Crisp neutral white ink |
+| `--muted` | `#605c60` | `#a1a1aa` | Neutral secondary labels, dates, metadata |
 | `--border` | `#33121c` | `#7cc6e8` | Crisp 2px ink borders (oxblood / luminous sky) |
-| `--link` | `#9e1b3b` | `#f47292` | Crimson wine / Luminous rose-coral inline links |
+| `--link` | `#9e1b3b` | `#e86a7c` | Crimson wine / Coral-crimson inline links |
 | `--link-hover` | `#a6690c` | `#f0b849` | Burnished ochre / Warm gold hover state |
 | `--hl` | `#8ecae6` | `#7cc6e8` | Powder-sky highlighter sweeps & hard card shadows |
 | `--hl-ink` | `#132533` | `#151c24` | High-contrast dark ink on `--hl` highlighter blocks |

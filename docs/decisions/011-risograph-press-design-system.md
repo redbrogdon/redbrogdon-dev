@@ -18,8 +18,8 @@ We supersede ADR-001 with the **Risograph Press (Oxblood, Powder Sky & Ochre)** 
    - **Code, Navigation & Metadata**: `JetBrains Mono` (variable 400–700, SIL OFL 1.1) retained under `public/static/webfonts/jetbrains-mono-normal.woff2`.
    - Updated `<link rel="preload">` tags across all HTML pages (with `eb-garamond-*.woff2` preloaded on individual poem pages) and credits in `public/humans.txt`.
 2. **Oxblood, Powder Sky & Ochre Dual Palette**:
-   - **Light Mode**: Warm parchment stock (`#fbf7ef`), crisp card paper (`#fffdf9`), deep oxblood ink & 2px borders (`#33121c`), crimson wine editorial links (`#9e1b3b`, accessible burnished ochre hover `#a6690c`), powder-sky highlighter & card shadows (`#8ecae6` with `#132533` ink), and golden ochre secondary shadows (`#d99316`).
-   - **Dark Mode**: Deep wine obsidian (`#1a0d12`), elevated oxblood-slate cards (`#28151c`), warm ivory ink (`#f6eee8`), luminous powder-sky borders & shadows (`#7cc6e8` with `#151c24` ink), rose-coral links (`#f47292`), and warm gold hover/callout shadows (`#f0b849`).
+   - **Light Mode**: Neutral bright white stock (`#fafafa`), pure white cards (`#ffffff`), neutral code surface (`#f4f4f5`), deep oxblood ink & 2px borders (`#33121c`), neutral muted metadata (`#605c60`), crimson wine editorial links (`#9e1b3b`, accessible burnished ochre hover `#a6690c`), powder-sky highlighter & card shadows (`#8ecae6` with `#132533` ink), and golden ochre secondary shadows (`#d99316`).
+   - **Dark Mode**: Deep neutral charcoal (`#141416`), elevated charcoal cards (`#1e1e22`), neutral code surface (`#27272c`), crisp neutral white ink (`#f4f4f5`), luminous powder-sky borders & shadows (`#7cc6e8` with `#151c24` ink), coral-crimson links (`#e86a7c`), and warm gold hover/callout shadows (`#f0b849`).
    - Syntax highlighting tokens (`--tok-*`) are defined as semantic CSS custom properties aligned with the dual palette.
 3. **Tactile Print Grammar & Broadside Layout**:
    - Preserves the proven 2-column sticky sidebar layout (`.broadside-layout`, `280px 1fr`, `max-width: 1060px`) and mandatory `scrollbar-gutter: stable;` anti-jitter rule.
