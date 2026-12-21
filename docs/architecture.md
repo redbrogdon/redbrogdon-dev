@@ -51,7 +51,7 @@ Colors dynamically adjust via standard CSS custom properties and `@media (prefer
 | `--link-hover` | `#a6690c` | `#f0b849` | Burnished ochre / Warm gold hover state |
 | `--hl` | `#8ecae6` | `#7cc6e8` | Powder-sky hard offset card/media shadows & blockquote tint |
 | `--hl-ink` | `#132533` | `#151c24` | High-contrast dark ink paired with `--hl` |
-| `--hl-2` | `#c2e434` | `#bce032` | Bold chartreuse yellow-green for active nav & section/home headings |
+| `--hl-2` | `#d9e830` | `#d3e22c` | Bold citron yellow-green for active nav & section/home headings |
 | `--hl-2-ink` | `#1b2408` | `#172006` | High-contrast dark ink on `--hl-2` highlighter blocks |
 | `--spark` | `#d99316` | `#f0b849` | Golden ochre secondary shadow (Agent Prompt / callout boxes) |
 
