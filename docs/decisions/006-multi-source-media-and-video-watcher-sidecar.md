@@ -1,7 +1,7 @@
 # 6. Multi-Source Media and Video Watcher Sidecar
 
 Date: 2026-09-14
-Status: Accepted
+Status: Superseded by [ADR-012](012-retire-blog-watcher-sidecar.md)
 
 ## Context
 Following the implementation of the blog post watcher sidecar ([ADR 002](002-deterministic-and-agentic-sidecar-architecture.md)), keeping the media bibliography on `redbrogdon.dev/media/` updated with technical talks, conference appearances, and video guides on the official Flutter YouTube channel remained a manual chore.

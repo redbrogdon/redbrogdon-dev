@@ -1,7 +1,7 @@
 # 2. Deterministic and Agentic Sidecar Architecture
 
 Date: 2026-09-08
-Status: Accepted
+Status: Superseded by [ADR-012](012-retire-blog-watcher-sidecar.md)
 
 ## Context
 Maintaining an up-to-date personal bibliography across distributed publications (e.g. `blog.flutter.dev`, `dart.dev/blog`, YouTube channels, podcasts) is tedious and easily forgotten. 
