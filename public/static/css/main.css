@@ -71,7 +71,7 @@
   src: url("../webfonts/jetbrains-mono-normal.woff2") format("woff2");
 }
 
-/* Risograph Press Design System — Oxblood, Powder Sky & Ochre */
+/* Risograph Press Design System — Oxblood, Powder Sky, Chartreuse & Ochre */
 :root {
   color-scheme: light dark;
   --bg: #fafafa;
@@ -83,6 +83,8 @@
   --link-hover: #a6690c;
   --hl: #8ecae6;
   --hl-ink: #132533;
+  --hl-2: #c2e434;
+  --hl-2-ink: #1b2408;
   --spark: #d99316;
   --border: #33121c;
   --accent: #9e1b3b;
@@ -114,6 +116,8 @@
     --link-hover: #f0b849;
     --hl: #7cc6e8;
     --hl-ink: #151c24;
+    --hl-2: #bce032;
+    --hl-2-ink: #172006;
     --spark: #f0b849;
     --border: #7cc6e8;
     --accent: #e86a7c;
@@ -260,8 +264,8 @@ a:hover {
 }
 
 .sidebar-nav a.active {
-  background: var(--hl);
-  color: var(--hl-ink);
+  background: var(--hl-2);
+  color: var(--hl-2-ink);
   opacity: 1;
   font-weight: 700;
   padding: 0.18rem 0.55rem;
@@ -270,7 +274,7 @@ a:hover {
 }
 
 .sidebar-nav a.active:hover {
-  color: var(--hl-ink);
+  color: var(--hl-2-ink);
 }
 
 .sidebar-social {
@@ -310,6 +314,27 @@ a:hover {
   min-width: 0;
 }
 
+.section-header {
+  margin-bottom: 2.5rem;
+}
+
+.section-header h2 {
+  display: inline-block;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  background: var(--hl-2);
+  color: var(--hl-2-ink);
+  padding: 0.16rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+}
+
+.section-header p {
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
 .lead-bio {
   font-size: 1.1rem;
   line-height: 1.8;
@@ -321,8 +346,8 @@ a:hover {
   font-family: var(--font-display);
   font-size: 1.08rem;
   font-weight: 700;
-  background: var(--hl);
-  color: var(--hl-ink);
+  background: var(--hl-2);
+  color: var(--hl-2-ink);
   padding: 0.15rem 0.55rem;
   border-radius: 3px;
   margin-top: 2rem;
@@ -767,14 +792,14 @@ pre code,
     margin-left: 0;
     padding: 0 0.65rem;
     background: transparent;
-    color: var(--hl-ink);
+    color: var(--hl-2-ink);
   }
 
   .sidebar-nav a.active::after {
     content: '';
     position: absolute;
     inset: 7px 2px;
-    background: var(--hl);
+    background: var(--hl-2);
     border-radius: 3px;
     z-index: -1;
   }
@@ -818,6 +843,10 @@ pre code,
 
   .social-label {
     display: none;
+  }
+
+  .section-header h2 {
+    font-size: 1.85rem;
   }
 
   .editorial-list li {
