@@ -51,19 +51,19 @@ Colors dynamically adjust via standard CSS custom properties and `@media (prefer
 | `--link-hover` | `#a6690c` | `#f0b849` | Burnished ochre / Warm gold hover state |
 | `--hl` | `#8ecae6` | `#7cc6e8` | Powder-sky hard offset card/media shadows & blockquote tint |
 | `--hl-ink` | `#132533` | `#151c24` | High-contrast dark ink paired with `--hl` |
-| `--hl-2` | `#d9e830` | `#d3e22c` | Bold citron yellow-green for active nav & section/home headings |
-| `--hl-2-ink` | `#1b2408` | `#172006` | High-contrast dark ink on `--hl-2` highlighter blocks |
+| `--hl-2` | `#a5f122` | `#9be622` | Acid green for active nav & section/home headings |
+| `--hl-2-ink` | `#122106` | `#101d05` | High-contrast dark ink on `--hl-2` highlighter blocks |
 | `--spark` | `#d99316` | `#f0b849` | Golden ochre secondary shadow (Agent Prompt / callout boxes) |
 
 ### Tactile Print Motifs & Page Layout
 - **Broadside Grid**: `.broadside-layout` retains `max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 4.5rem;` over a clean flat paper backdrop (the previous WebGL Game of Life shader was removed).
 - **Sticky Sidebar (280px)**: Anchors the tilted headshot avatar (`transform: rotate(-2.5deg); border: 2px solid var(--border); box-shadow: 5px 5px 0 var(--hl);`), `Arvo` site title, navigation links, and social links. Responsive breakpoints collapse the sidebar to a stacked header below `860px`.
 - **Risograph Surface Grammar**: Entry cards (`.editorial-list li`), code blocks (`pre`), blog headers, and spec media use `2px solid var(--border)` with hard offset drop shadows (`5px 5px 0 var(--hl)` or `5px 5px 0 var(--spark)` on `.agent-prompt-box`).
-- **Highlighter Accents**: Active sidebar navigation items (`.sidebar-nav a.active`), section index headings (`.section-header h2` on Blog, Media, Specs, and Poetry), and homepage section headings (`.lead-bio h4`) render with solid `--hl-2` chartreuse yellow-green highlighter fills and `--hl-2-ink` dark text, contrasting against the Powder Sky (`--hl`) offset shadows on cards and media.
+- **Highlighter Accents**: Active sidebar navigation items (`.sidebar-nav a.active`), section index headings (`.section-header h2` on Blog, Media, Specs, and Poetry), and homepage section headings (`.lead-bio h4`) render with solid `--hl-2` acid-green highlighter fills and `--hl-2-ink` dark text, contrasting against the Powder Sky (`--hl`) offset shadows on cards and media.
 
 ### Navigation & Identity Links
 The sidebar navigation and social links are uniform across all pages:
-- **Navigation**: `Home` (`/`), `Blog` (`/blog/`), `Media` (`/media/`), `Specs` (`/specs/`), and `Poetry` (`/poetry/`). Inactive sidebar links and social links render in dark ink (`var(--text)` at ~80% opacity, never `--link` crimson), switching to `--link` on hover; active links display the `--hl-2` chartreuse highlighter badge.
+- **Navigation**: `Home` (`/`), `Blog` (`/blog/`), `Media` (`/media/`), `Specs` (`/specs/`), and `Poetry` (`/poetry/`). Inactive sidebar links and social links render in dark ink (`var(--text)` at ~80% opacity, never `--link` crimson), switching to `--link` on hover; active links display the `--hl-2` acid-green highlighter badge.
 - **Social & Syndication Links**: GitHub, Bluesky, LinkedIn, X / Twitter, CV, and RSS feed (`<i class="fa-solid fa-rss"></i>`, `/feed.xml`).
 - **CV Link**: Must use the document icon `<i class="fa-solid fa-file-lines"></i>` with label `"CV"`, linking to the official Google Drive document. Never use generic PDF paths or Google Drive brand icons.
 - **Mobile Tap Targets (`<= 860px`)**: `.sidebar-links` stacks into two rows separated by a dashed hairline—the 5 page links above (`min-width: 44px; min-height: 44px`) and the 6 social/CV/RSS links below as `44×44px` Risograph-bordered icon tiles (`border: 1.5px solid var(--border); box-shadow: 3px 3px 0 var(--hl);`).

@@ -71,7 +71,7 @@
   src: url("../webfonts/jetbrains-mono-normal.woff2") format("woff2");
 }
 
-/* Risograph Press Design System — Oxblood, Powder Sky, Chartreuse & Ochre */
+/* Risograph Press Design System — Oxblood, Powder Sky, Acid Green & Ochre */
 :root {
   color-scheme: light dark;
   --bg: #fafafa;
@@ -83,8 +83,8 @@
   --link-hover: #a6690c;
   --hl: #8ecae6;
   --hl-ink: #132533;
-  --hl-2: #d9e830;
-  --hl-2-ink: #1b2408;
+  --hl-2: #a5f122;
+  --hl-2-ink: #122106;
   --spark: #d99316;
   --border: #33121c;
   --accent: #9e1b3b;
@@ -116,8 +116,8 @@
     --link-hover: #f0b849;
     --hl: #7cc6e8;
     --hl-ink: #151c24;
-    --hl-2: #d3e22c;
-    --hl-2-ink: #172006;
+    --hl-2: #9be622;
+    --hl-2-ink: #101d05;
     --spark: #f0b849;
     --border: #7cc6e8;
     --accent: #e86a7c;
